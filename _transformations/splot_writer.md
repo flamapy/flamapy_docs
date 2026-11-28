@@ -15,6 +15,10 @@ type: model_to_text
 
 {% include flamapy.html %} relies on file extensions to identify which transformation is required. If you are not an expert we recommend to specify the correct extension for this file type. **The file extension for this file is .sxfm**
 
+Arithmetic, aggregate and string constraints cannot be written in this format: by default the
+writer raises a `FlamaException` for a model that has them, and with `boolean_only=True` it writes the
+Boolean part of the model and warns about the constraints left out. The UVL writer keeps every constraint.
+
 ---
 ## Code Examples
 ```python
@@ -27,4 +31,8 @@ dm = DiscoverMetamodels()
 feature_model = dm.use_transformation_t2m("path/to/feature/model",'fm') 
 # write to file
 dm.use_transformation_m2t(feature_model,'path/to/feature/model.sxfm')
+
+# Or call the writer directly, keeping only the Boolean part of a model with other constraints
+from flamapy.metamodels.fm_metamodel.transformations import SPLOTWriter
+SPLOTWriter('path/to/feature/model.sxfm', feature_model, boolean_only=True).transform()
 ```

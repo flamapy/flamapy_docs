@@ -23,7 +23,7 @@ rest: false
 # Variable Bounds
 
 **Description**:
-Computes the effective bounds for a single typed feature: minimum and maximum values for numeric features (Integer, Real), and minimum and maximum length for String features. It handles unbounded ranges (±infinity) and reports `UNSAT` when the model has no valid configuration. This is a more thorough variant of [Feature Bounds]({{ '/framework/operations/feature_bounds' | relative_url }}) for complex typed attributes. Requires the Z3 metamodel plugin (`flamapy-z3`).
+Computes the effective bounds for a single typed feature: minimum and maximum values for numeric features (Integer, Real), and minimum and maximum length for String features. It handles unbounded ranges (±infinity) and reports `UNSAT` when the model has no valid configuration. It runs the same analysis as [Feature Bounds]({{ '/framework/operations/feature_bounds' | relative_url }}) with a more detailed result: `min_bound`, `max_bound` and `is_bounded`, plus `min_length`, `max_length` and `analysis_notes` for String features. Requires the Z3 metamodel plugin (`flamapy-z3`).
 
 **Application**:
 Useful for in-depth analysis of the admissible range of a specific attribute, including string-length analysis and detection of unbounded or unsatisfiable attributes.

@@ -35,7 +35,7 @@ make cov
 ### Review code quality and styles error
 
 ```
-pip install prospector
+pip install ruff
 make lint
 ```
 

@@ -85,8 +85,7 @@ result = fm.satisfiable().value
 ```
 
 You can already see the envelope in 2.9: after any operation it is available as
-`fm.last_result`, and the CLI prints it with `flamapy -v <operation> <model>` (well,
-`flamapy <operation> <model> -v`).
+`fm.last_result`, and the CLI prints it with `flamapy <operation> <model> -v`.
 
 ### Default backends apply to every selectable operation
 
@@ -146,7 +145,7 @@ Plugins found only through the legacy `flamapy.metamodels` namespace scan still 
   availability, language level, scale and exactness, then ranked by the estimated cost of
   building the backend model (free for the models the facade already built or has cached
   as artifacts) plus the operation's cost at the model's size. Approximate implementations
-  (sharpSAT counting and sampling, the structural `core_features` of the fm plugin) are only
+  (sharpSAT counting and sampling, the structural `core_features` and `atomic_sets` of the fm plugin) are only
   candidates with `allow_approximate=True` (per call, per model, or
   `FLAMAPY_ALLOW_APPROXIMATE=1`; an explicit `allow_approximate=False` on the model overrides
   the variable). The SAT sampler is one of them: its configurations are valid but not drawn

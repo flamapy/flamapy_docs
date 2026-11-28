@@ -22,7 +22,7 @@ rest: true
 # Product distribution
 
 **Description**: 
-Analyzes the distribution of configurations within the feature model, identifying how features are grouped across valid configurations.
+Computes how the valid configurations are distributed by size: a list whose position *i* holds the number of configurations with exactly *i* selected features.
 
 **Application**: 
 Useful for understanding the variety and commonality of configurations generated from the feature model, aiding in product planning and strategy.

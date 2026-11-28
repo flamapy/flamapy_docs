@@ -33,6 +33,10 @@ By using a common language like UVL, different tools and platforms can more easi
 
 {% include flamapy.html %} relies on file extensions to identify which transformation is required. If you are not an expert we recommend to specify the correct extension for this file type. **The file extension for this file is .uvl**
 
+By default the reader skips characters that the UVL lexer cannot read and reports each one with a
+`UserWarning`; `UVLReader(path, strict=True)` turns them into errors. Imported models are read with the
+same setting.
+
 A snipet of how it looks like 
 ```
 features

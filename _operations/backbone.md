@@ -55,7 +55,8 @@ from flamapy.core.discover import DiscoverMetamodels
 # Initialize the discover metamodel
 dm = DiscoverMetamodels()
 # Call the operation. Transformations will be automatically executed
-# Use Z3Backbone to rely on the Z3 solver
+# BDDBackbone and Z3Backbone compute it with the BDD and Z3 plugins (framework API only;
+# the facade runs it on SAT)
 result = dm.use_operation_from_file("PySATBackbone", "path/to/feature/model")
 print(result)
 ```

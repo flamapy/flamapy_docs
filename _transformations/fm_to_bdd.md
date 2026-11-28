@@ -13,7 +13,9 @@ type: model_to_model
 
 This transformation converts a feature model into a Binary Decision Diagram (BDD) representation. BDDs are efficient for representing and manipulating logical functions, making them ideal for feature model analysis.
 
-{% include flamapy.html %} relies on file extensions to identify the required transformation. Ensure you specify the correct file extension for this transformation.
+Only Boolean constraints go into the BDD: arithmetic, aggregate and string constraints are left out
+with a `UserWarning`, so the results are those of the Boolean part of the model; use the Z3 plugin for
+such models. A constraint that names a feature the model does not declare raises a `FlamaException`.
 
 ---
 ## Code Examples

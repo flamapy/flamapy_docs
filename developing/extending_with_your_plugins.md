@@ -33,20 +33,21 @@ pip install flamapy
 {: .highlight }
 Let's take as an example that we want to develop a plugin for OVM (Orthogonal Variability Model)
 
-We go to the `core` repository of {% include flamapy.html %} and create a directory for the metamodel:
+The plugin skeleton lives in the [flamapy repository](https://github.com/flamapy/flamapy), so we
+clone it and create a directory for the metamodel there:
 
 ```
-cd core && mkdir ./ovm_metamodel
+git clone https://github.com/flamapy/flamapy.git && cd flamapy && mkdir ./ovm_metamodel
 ```
 
-We use the `flamapy` CLI to generate the new plugin:
+We use the `flamapy` CLI, from that directory, to generate the new plugin:
 
 ```
-flamapy generate_plugin ./ovm_metamodel ovm ovm
+flamapy generate_plugin ovm ovm ./ovm_metamodel
 ```
 
-The three arguments are the destination directory, the plugin **name** and the file
-**extension** it will register with the ecosystem. This populates a skeleton package under
+The three arguments are the plugin **name**, the file **extension** it will register with the
+ecosystem, and the destination directory. This populates a skeleton package under
 `flamapy/metamodels/ovm/`:
 
 ```
@@ -65,8 +66,10 @@ ovm_metamodel/
 {: .highlight }
 > {% include flamapy.html %} uses **namespace packages** and **auto-discovery**: any class
 > under `flamapy.metamodels.*` that subclasses a core `VariabilityModel`, `Transformation`
-> or `Operation` is found automatically once the package is installed — there is no registry
-> file to edit.
+> or `Operation` is found automatically once the package is installed. The package registers
+> itself through a `flamapy.plugins` entry point, which the generated `setup.py` already
+> declares; plugins found only by scanning the namespace raise a `DeprecationWarning` in 2.9,
+> and that scan goes away in 3.0.
 
 ### 1. Implement the model
 

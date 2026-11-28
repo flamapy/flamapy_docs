@@ -44,7 +44,7 @@ flamapy feature_ancestors "path/to/feature/model" "FeatureName"
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-# Identify atomic sets
+# Get the ancestors of a feature
 operation = fm.feature_ancestors("FeatureName")
 print(operation)
 ```

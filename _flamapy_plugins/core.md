@@ -62,6 +62,6 @@ To install the core plugin of {% include flamapy.html %}, follow these steps:
 
 ### Links
 
-- **PyPI**: [Flamapy on PyPI](https://pypi.org/project/flamapy/)
+- **PyPI**: [flamapy-fw on PyPI](https://pypi.org/project/flamapy-fw/)
 - **GitHub Repository**: [Flamapy Core on GitHub](https://github.com/flamapy/flamapy_fw)
 

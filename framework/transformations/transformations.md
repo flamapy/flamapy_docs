@@ -77,8 +77,8 @@ print(f'Leaf Count: {leaf_count}')
 # Model-to-Model transformation: Transform the feature model to SAT metamodel
 sat_model = dm.use_transformation_m2m(feature_model, 'pysat')
 # Perform a SAT-based operation
-sat = dm.use_operation(feature_model,'PySATSatisfiable').get_result()
+sat = dm.use_operation(sat_model,'PySATSatisfiable').get_result()
 print(f'Satisfiable: {sat}')
-# Model-to-Text transformation: Serialize the SAT model to CNF format
-dm.use_transformation_m2t(sat_model, 'path/to/output.cnf')
+# Model-to-Text transformation: Serialize the SAT model to DIMACS
+dm.use_transformation_m2t(sat_model, 'path/to/output.dimacs')
 ```

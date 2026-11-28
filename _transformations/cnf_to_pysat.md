@@ -11,7 +11,12 @@ type: text_to_model
 
 # CNF to PySAT
 
-This transformation reads a CNF (Conjunctive Normal Form) file and converts it into a PySAT model representation. CNF is a standard format for Boolean formulas used in SAT solvers.
+This transformation reads a feature model exported by FeatureIDE as a CNF formula (the `.txt` file of
+FeatureIDE's CNF export) and converts it into a PySAT model representation. FeatureIDE writes the
+formula in four notations (logical `∧ ∨ ¬`, textual `and or not`, Java `&& || !` and short `& | -`);
+the reader accepts any of them, but only one per file, so keep one notation and remove the others.
+For the standard DIMACS format, use the [DIMACS Reader](dimacs_reader).
+**The file extension for this file is .txt**
 
 ---
 ## Code Examples
@@ -19,8 +24,8 @@ This transformation reads a CNF (Conjunctive Normal Form) file and converts it i
 ```python
 from flamapy.metamodels.pysat_metamodel.transformations.cnf_to_pysat import CNFReader
 
-# Load the CNF file and convert it into a PySAT model
-pysat_model = CNFReader('path/to/model.cnf').transform()
+# Load the FeatureIDE CNF export and convert it into a PySAT model
+pysat_model = CNFReader('path/to/model.txt').transform()
 
 print(pysat_model)
 ```

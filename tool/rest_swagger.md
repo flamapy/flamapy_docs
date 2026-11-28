@@ -15,13 +15,13 @@ Swagger, now part of the OpenAPI Initiative, is a powerful toolset for developin
 
 {% include flamapy.html %} offers a package that enable REST/SWAGGER access to the {% include flamapy.html %} facade. To use it, it is mandatoy to install this plugin appart. Take into account that it will add several dependencies. 
 
-```bash
-pip install flamapy-rest
-```
-
-Later, you should run the server within. 
+The REST interface of 2.9 is published as a pre-release, `flamapy-rest` 2.9.0.devN; the stable
+`flamapy-rest` on PyPI is still 2.6.0, which pins `flamapy~=2.6.0` and would downgrade flamapy. The
+server's entry point (`app.py`) lives in the repository, so clone it and run the server from there:
 
 ```bash
+git clone https://github.com/flamapy/flamapy_rest.git && cd flamapy_rest
+pip install --pre flamapy-rest
 gunicorn --bind 0.0.0.0:8000 app:app
 ```
 
@@ -33,7 +33,8 @@ Every operation of the [Python facade](/tool/python_facade) is a `POST` endpoint
 `/api/v1/operations/<operation>`, with the same parameters as the Python method sent as
 multipart form fields: the model as the `model` file, files for the parameters that take a
 path (`configuration`, `test_case`), JSON text for the structured ones (`objectives`,
-`configurations`), plain values for the rest. The operations that return a feature model
+`configurations`), plain values for the rest. The one exception is the feature name, which is sent
+as the `feature` field. The operations that return a feature model
 (`generate_random_feature_model`, which needs no upload, and `generate_random_attribute`)
 answer with a JSON string that holds the model in UVL.
 

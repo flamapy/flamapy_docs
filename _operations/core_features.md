@@ -56,7 +56,8 @@ from flamapy.core.discover import DiscoverMetamodels
 # Initiallize the dicover metamodel
 dm = DiscoverMetamodels()
 # Call the operation. Transformations will be automatically executed
-# Use BDDCoreFeatures, Z3CoreFeatures, SDDCoreFeatures or FMCoreFeatures to rely on other solvers
+# Use BDDCoreFeatures, Z3CoreFeatures or SDDCoreFeatures to rely on other solvers;
+# FMCoreFeatures is a structural estimate that ignores cross-tree constraints
 result = dm.use_operation_from_file("PySATCoreFeatures","path/to/feature/model")
 print(result)
 ```

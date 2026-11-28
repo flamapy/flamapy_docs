@@ -51,7 +51,7 @@ operation = GenerateRandomFeatureModel()
 operation.set_num_features(20)
 operation.set_max_constraints(5)
 operation.set_seed(42)
-# Other options: set_void(True) and set_language_level('boolean' | 'arithmetic' | 'type')
+# Other options: set_void(True) and set_language_level('boolean' | 'arithmetic' | 'typed')
 # Producer operation: it takes no input model
 model = operation.execute().get_result()
 # Save it as UVL

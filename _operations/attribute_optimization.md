@@ -23,7 +23,7 @@ rest: true
 # Attribute Optimization
 
 **Description**:
-Returns the configurations that optimize one or more numerical attributes (Integer or Real). The optimization is based on the sum of the attribute values across all selected features. When a single attribute is given it returns all optimal configurations; when several attributes are given it returns the Pareto front of non-dominated configurations. Requires the Z3 metamodel plugin (`flamapy-z3`).
+Returns the configurations that optimize one or more numerical attributes (Integer or Real). The optimization is based on the sum of the attribute values across all selected features. The default backend, SAT, optimizes a single attribute with MaxSAT and returns one optimal configuration. The Z3 backend (`backend="z3"`, plugin `flamapy-z3`) also handles typed attributes, returns all optimal configurations for a single attribute, and the Pareto front of non-dominated configurations when several attributes are given.
 
 **Application**:
 Useful for decision support in product lines with quantitative attributes — for example finding the cheapest, fastest, or most balanced valid configurations.

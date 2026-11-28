@@ -25,44 +25,37 @@ mkdir ~/flamapy
 cd ~/flamapy 
 ```
 
-## Clone the core 
+## Clone the repositories
 
-```
-git clone https://github.com/flamapy/flamapy_fw.git
-```
-
-## Clone plugins
-
-By itself, the {% include flamapy.html %} core does not provide parsing functionality. We can clone existing plugins to have artefacts to work with and not start from scratch:
+Clone the core and the plugins you will work on. The usual set is the framework, the
+feature-model, SAT, BDD and Z3 plugins, and the `flamapy` distribution, which holds the CLI and
+the Python facade:
 
 ```bash
+git clone https://github.com/flamapy/flamapy_fw.git
 git clone https://github.com/flamapy/fm_metamodel.git
 git clone https://github.com/flamapy/pysat_metamodel.git
 git clone https://github.com/flamapy/bdd_metamodel.git
+git clone https://github.com/flamapy/z3_metamodel.git
+git clone https://github.com/flamapy/flamapy.git
 ```
 
 ## Setting up
 
-### Setting plugin paths
-First, we must set the `PLUGIN_PATHS` environment variable so that the core of {% include flamapy.html %} knows where the plugins are located. Assuming both the `flamapy_fw` repo and the plugins are in the `flamapy` directory, run:
+Every package needs **Python >= 3.11**. Create a virtual environment and install each repository
+in editable mode, in dependency order (the framework first, the distribution last):
 
 ```bash
-export PLUGIN_PATHS=~/flamapy/fm_metamodel/:~/flamapy/pysat_metamodel/:~/flamapy/bdd_metamodel/
+python3 -m venv env && source env/bin/activate
+for repo in flamapy_fw fm_metamodel pysat_metamodel bdd_metamodel z3_metamodel flamapy; do
+    pip install -e "./$repo"
+done
 ```
 
-### Setting developer mode 
+There is no plugin path to configure: an installed plugin registers itself through its
+`flamapy.plugins` entry point, and the framework discovers it at run time. If a change does not
+take effect, check that the package is installed in editable mode, since an installed wheel of
+the same plugin would shadow your sources.
 
-Once the variable is defined, we can start the development environment:
-
-```bash
-cd flamapy_fw
-make dev
-```
-
-This command:
-
-- **Creates and activates** a Python virtual environment
-- **Installs** development dependencies
-- **Installs** the core `flamapy_fw`
-- **Installs** plugins
-- **Configures** the specified plugins
+Each repository's Makefile offers the quality gates: `make test` (pytest), `make lint`
+(`ruff check .`), `make mypy` (`mypy -p flamapy`) and `make cov` (coverage).

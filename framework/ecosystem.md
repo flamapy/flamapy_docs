@@ -35,7 +35,6 @@ Released together, in lock-step versions.
 | `flamapy-ide` | Browser IDE (Pyodide/WASM) | active |
 | `flamapy_rest` | REST API (rest.flamapy.org) | active; v2 (async jobs) planned for 3.1 |
 | `featuredraw` | Visual feature-model editor | active; IDE round-trip planned for 3.1 |
-| `flamapy_dev` | Multi-repo development CLI | active |
 | `flamapy_docs` | This documentation site | active |
 | `flamapy.github.io` | Landing page + WASM try-it | active |
 | `FlamaExperimentExecutor` | Benchmark/experiment harness | active; being promoted to the public benchmark harness |
@@ -44,8 +43,6 @@ Released together, in lock-step versions.
 
 | Repository | Superseded by |
 |---|---|
-| `uvlparser` | UVL parsing inside `fm_metamodel` |
-| `afmparser` | AFM reading inside `fm_metamodel` |
 | `flamapy-fm-dist` | the `flamapy` meta-distribution |
 | `benchmarking` | corpus source for FlamaExperimentExecutor |
 | `docs`, `old_site` | this documentation site |

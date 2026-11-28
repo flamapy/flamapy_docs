@@ -15,6 +15,10 @@ Glencoe is an easy to use web application which enables you to visualize, analyz
 
 {% include flamapy.html %} relies on file extensions to identify which transformation is required. If you are not an expert we recommend to specify the correct extension for this file type. **The file extension for this file is .gfm.json**
 
+Glencoe has one decomposition per feature: a feature with several groups, or with a group and other
+children, is rejected. `GlencoeWriter(path, model, apply_refactorings=True)` refactors a copy of the
+model first, adding abstract features that keep the configurations of the original features.
+
 ---
 ## Code Examples
 ```python

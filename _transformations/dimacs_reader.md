@@ -17,10 +17,10 @@ This transformation reads a DIMACS file, a standard format for SAT solver input,
 ## Code Examples
 
 ```python
-from flamapy.metamodels.pysat_metamodel.transformations.dimacs_reader import DIMACSReader
+from flamapy.metamodels.pysat_metamodel.transformations.dimacs_reader import DimacsReader
 
 # Load the DIMACS file and convert it into a PySAT model
-pysat_model = DIMACSReader('path/to/model.dimacs').transform()
+pysat_model = DimacsReader('path/to/model.dimacs').transform()
 
 print(pysat_model)
 ```

@@ -3,7 +3,7 @@ title: Dead Features
 layout: default
 parent: Operations
 grand_parent: Flamapy as framework
-permalink: /framework/operations/deaf_features
+permalink: /framework/operations/dead_features
 nav_order: 1
 
 flamapy_sat: true
