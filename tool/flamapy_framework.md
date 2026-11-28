@@ -25,7 +25,7 @@ print(result)
 
 ## Supported operations
 
-To run other operations that could be less tested, you have to look at their names in the GitHub repositories of the [plugins](framework/plugins). However, most of the operations are already documented with code snippets.
+To run other operations that could be less tested, you have to look at their names in the GitHub repositories of the [plugins](/framework/plugins). However, most of the operations are already documented with code snippets.
 
 <ul>
   {% assign fm_operations = site.operations | where: "python", true %}

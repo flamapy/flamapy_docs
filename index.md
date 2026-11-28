@@ -13,10 +13,9 @@ permalink: /
 Introducing {% include flamapy.html %}, the cutting-edge Python-based tool for Automated Analysis of Feature Models (AAFM) using UVL and more. {% include flamapy.html %} revolutionizes feature model analysis by integrating the strengths of previous AAFM tools with advanced multi-solver and multi-metamodel capabilities. 
 
 {: .note }
-> This documentation describes {% include flamapy.html %} **{{ site.flamapy_version }}**, a
-> development release: `pip install flamapy` still installs the stable 2.6.0, so install this one
-> with `pip install --pre flamapy` (or `pip install flamapy=={{ site.flamapy_version }}`). The
-> changes since 2.6.0 are listed in [Migrating to 3.0](developing/migrating_to_v3).
+> This documentation describes {% include flamapy.html %} **{{ site.flamapy_version }}**, the current
+> stable release: `pip install flamapy` installs it. The changes since 2.6.0, the previous release,
+> are listed in [Migrating to 3.0](developing/migrating_to_v3).
 
 [Get started now](getting-started){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [View it on GitHub][flamapy repo]{: .btn .fs-5 .mb-4 .mb-md-0 }
@@ -31,9 +30,9 @@ Introducing {% include flamapy.html %}, the cutting-edge Python-based tool for A
 
 * **PySAT Integration**: Utilizes the PySAT metasolver, offering access to more than ten distinct solvers. This diversity allows for optimal solution finding across various complex scenarios.
 
-* **BDD Integration**: Utilizes the CU-BDD metasolver, offering efficient variability model analysis for some operations. 
+* **BDD Integration**: Utilizes the `dd` library (its pure-Python engine, or CUDD where `dd` is built with it), offering exact counting, sampling and probabilities on the compiled model. 
 
-* **Scalable counting and sampling**: Utilizes the ApproxMC and UniGen hashing-based tools to approximately count and almost-uniformly sample configurations, scaling to models beyond exact enumeration. 
+* **Scalable counting and sampling**: With the optional `flamapy[sharpsat]` extra, utilizes the ApproxMC and UniGen hashing-based tools to approximately count and almost-uniformly sample configurations, scaling to models beyond exact enumeration. 
 
 ### <i class="fa-brands fa-searchengin"></i> Easy to use, easy to integrate
 

@@ -28,14 +28,14 @@ Follow the [Setting development environment]({{site.baseurl}}/developing/setting
 
 ### Create a new branch
 
-Create a new [branch]({{site.baseurl}}/contributing/branch_and_commit_guidelines/#branch-naming-conventions) from develop in your forked project.
+Create a new [branch]({{site.baseurl}}/developing/contributing/branch_and_commit_guidelines#branch-naming-conventions) from develop in your forked project.
 ```
 git branch new-branch develop
 ```
 
 ### Make an empty commit
 
-Make an [empty commit]({{site.baseurl}}/contributing/branch_and_commit_guidelines/#first-commit-requirements) on this branch and push.
+Make an [empty commit]({{site.baseurl}}/developing/contributing/branch_and_commit_guidelines#first-commit-requirements) on this branch and push.
 ```bash
 git commit -m 'message' --allow-empty
 git push -u origin new-branch

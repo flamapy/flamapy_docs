@@ -26,10 +26,14 @@ pip install flamapy
 ```
 This will install the following plugins:
 
-* [flamapy_fw](/flamapy_plugins/core/) which installs all the backend utilities to find operations and execute them.
-* [flamapy_fm](/flamapy_plugins/fm/) which installs the plugin required to read and manipulate feature models
-* [flamapy_sat](/flamapy_plugins/sat/) which enables SAT solving operations on feature models
-* [flamapy_bdd](/flamapy_plugins/bdd/) which enables BDD solving oerations on feature models. 
+* [flamapy-fw](/framework/plugins/core_plugin) which installs all the backend utilities to find operations and execute them.
+* [flamapy-fm](/framework/plugins/feature_model_plugin) which installs the plugin required to read and manipulate feature models
+* [flamapy-sat](/framework/plugins/sat_plugin) which enables SAT solving operations on feature models
+* [flamapy-bdd](/framework/plugins/bdd_plugin) which enables BDD solving operations on feature models.
+* [flamapy-z3](/framework/plugins/z3_plugin) which enables SMT reasoning over typed attributes and arithmetic constraints.
+
+The optional backends are extras of the same package: `pip install "flamapy[sharpsat]"`,
+`"flamapy[sdd]"`, `"flamapy[dnnf]"`, or `"flamapy[all-solvers]"` for the three.
 
 ## Interfaces
 
@@ -79,15 +83,15 @@ After those off-the-shelf options, there are other mechanisms to run or integrat
 > These ways of running {% include flamapy.html %}, require some more knowledge of those ecosystems.
 
 <div class="button-container">
-    <a href="tool/rest_swagger" class="highlight-button">REST Interface</a>
-    <a href="tool/wasm" class="highlight-button">WASM Interface</a>
+    <a href="/tool/rest_swagger" class="highlight-button">REST Interface</a>
+    <a href="/tool/wasm" class="highlight-button">WASM Interface</a>
 </div>
 
 ### REST Interface
 
-{% include flamapy.html %} can be integrated into a REST/Swagger backend, allowing for remote operations and interactions. More detailes can be find [here](/analysis/rest/). 
+{% include flamapy.html %} can be integrated into a REST/Swagger backend, allowing for remote operations and interactions. More details can be found [here](/tool/rest_swagger). 
 
 ### WASM Interface
-{% include flamapy.html %} is WASM compatible, which means it can be run directly on the client side in a web environment. This enables powerful feature model analysis directly in the browser. More detailes can be find [here](/analysis/WASM/). 
+{% include flamapy.html %} is WASM compatible, which means it can be run directly on the client side in a web environment. This enables powerful feature model analysis directly in the browser. More details can be found [here](/tool/wasm). 
 
 

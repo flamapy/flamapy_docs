@@ -20,7 +20,7 @@ nav_order: 4
 
 * Your code must work and provide a solution to its correspondent issues.
 * **pytest** command must return no errors.
-* Code quality commands **prospector** and **mypy flamapy** must return no messages.
+* Code quality commands **ruff check .** and **mypy -p flamapy** (`make lint` and `make mypy`) must return no messages.
 
 ## Recommendations and good practices
 

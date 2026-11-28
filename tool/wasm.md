@@ -43,7 +43,9 @@ This means that you can run {% include flamapy.html %} in your browser.
 
 ## Example of WASM
 
-To do it so, we need to first install pyodide and {% include flamapy.html %} within the browser. Note that we manually manage the dependencies. This is to avoid installing other plugins such as BDD which are not yet straightforward in wasm (the `dd` library has no Pyodide/WASM build). Nonetheless, you can access a working version [HERE](https://www.flamapy.org/try-it/wasm-uvl-analysis)
+To do it so, we need to first install pyodide and {% include flamapy.html %} within the browser. Note that we manually manage the dependencies, installing only the plugins the page needs. The BDD
+plugin also runs in the browser, on the pure-Python engine of `dd`, but it is slow there and the
+memory limits of WASM keep large models out of reach, so this example uses SAT. Nonetheless, you can access a working version [HERE](https://www.flamapy.org/try-it/wasm-uvl-analysis)
 
 ```javascript
 async function preparare_WASM(){
@@ -53,10 +55,10 @@ async function preparare_WASM(){
 
     await pyodide.runPythonAsync(`
         import micropip
-        await micropip.install("flamapy==2.0.0.dev2", deps=False)
-        await micropip.install("flamapy-fw==2.0.0.dev2")
-        await micropip.install("flamapy-fm==2.0.0.dev2")
-        await micropip.install("flamapy-sat==2.0.0.dev2")
+        await micropip.install("flamapy==2.9.0", deps=False)
+        await micropip.install("flamapy-fw==2.9.0")
+        await micropip.install("flamapy-fm==2.9.0")
+        await micropip.install("flamapy-sat==2.9.0")
         `)
 }
 ```
@@ -75,7 +77,7 @@ Note that this method, first, check if the default execution relyis on bdd to fo
 `
 import js
 from collections.abc import Iterable
-from flamapy.interfaces.python.FLAMAFeatureModel import FLAMAFeatureModel
+from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 import inspect
 
 def supports_backend(method):
@@ -92,7 +94,7 @@ with open("uvlfile.uvl", "w") as text_file:
 
 fm = FLAMAFeatureModel("uvlfile.uvl")
 
-# Force the sat backend: the bdd backend (dd) does not run under Pyodide/WASM.
+# Force the sat backend: only the SAT plugin is installed above.
 if supports_backend(fm.${param}):
     result = fm.${param}(backend="sat")
 else:
@@ -112,12 +114,12 @@ js.document.getElementById('result').append(div)
     }
     hideLoading()
 
-}```
+}
 ```
 
 ## Other operations
 
-To run other operations, that could be less tested you have to take a look to the names of them in the github repositories of the  [sat plugin](/plugins/sat). However most of operations are already documented with code snippets in. 
+To run other operations, that could be less tested you have to take a look to the names of them in the github repositories of the  [sat plugin](/framework/plugins/sat_plugin). However most of operations are already documented with code snippets in. 
 
 <ul>
   {% assign fm_operations = site.operations | where: "python", true %}

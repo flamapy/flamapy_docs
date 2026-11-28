@@ -31,6 +31,10 @@ Install the distribution:
 pip install flamapy
 ```
 
+This installs the framework with the feature-model, SAT, BDD and Z3 plugins. The optional backends
+are extras: `pip install "flamapy[sharpsat]"`, `"flamapy[sdd]"`, `"flamapy[dnnf]"`, or
+`"flamapy[all-solvers]"` for the three.
+
 ## <i class="fa-solid fa-toolbox"></i> Basic operations
 
 To test some basic operations, you need UVL models. Several are available at [UVLHub](https://www.uvlhub.io). If you prefer, you can download a test one:
@@ -72,8 +76,8 @@ flamapy satisfiable_configuration ./valid_model.uvl ./valid_configuration.csvcon
 
 ### Choose the solver, or let flamapy choose
 
-Each operation runs on a default analysis plugin (SAT for the queries above, BDD for counting
-and sampling). Add `--backend bdd` (or `sat`, `z3`) to pick one yourself, or `--backend auto` to
+Each operation runs on a default analysis plugin (SAT for `satisfiable` and
+`satisfiable_configuration`, BDD for `configurations`, counting and sampling). Add `--backend bdd` (or `sat`, `z3`) to pick one yourself, or `--backend auto` to
 let the query planner pick the best installed plugin for that model; `-v` shows which one ran.
 Details in [Choosing the backend (query planner)](/tool/choosing_backend).
 

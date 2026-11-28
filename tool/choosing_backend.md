@@ -84,7 +84,7 @@ The CLI prints the same information with `-v`, and `flamapy plan` shows the deci
 running the operation:
 
 ```
-$ flamapy plan configurations_number valid_model.uvl
+$ flamapy plan configurations_number valid_model.uvl     # with flamapy[sdd] installed
 operation:            configurations_number
 chosen backend:       bdd_metamodel (extension 'bdd')
 transformation chain: fm -> bdd
@@ -104,10 +104,11 @@ planner:
    support the model's language level (a model with string constraints or aggregate functions
    only fits Z3; group cardinalities fit every solver), and accept the model's size (each
    plugin declares the number of features beyond which it does not finish: 1,000 for the BDD
-   plugin, 2,000 for SDD and sharpSAT, 30 for anything that enumerates every configuration).
+   plugin, 2,000 for SDD and sharpSAT, 30 for SAT and Z3 operations that enumerate every
+   configuration, 50 for listing configurations with the BDD).
 2. **Estimates the time of each candidate**: the cost of building the plugin's model from the
    feature model (free when this `FLAMAFeatureModel` already built it, or when it is in the
-   artifact cache) plus the cost of the operation at the model's size. The estimates are
+   artifact cache, which is opt-in: `FLAMAPY_CACHE=1`) plus the cost of the operation at the model's size. The estimates are
    milliseconds measured on a calibration corpus (synthetic models of 20 to 10,000 features at
    two constraint densities, plus JHipster and busybox); they are worst cases, so the actual
    run is usually faster, and they only need to be right relative to each other.
@@ -231,5 +232,5 @@ default one (Boolean level, exact, default costs) that the planner ranks last. `
 marks an approximate implementation (declare `exact = False` on the operation class too, so the
 result envelope reports it), and `available=False` with `unavailable_reason` a plugin whose
 native dependency is missing. Set `calibration` to the date or name of the run your costs come
-from (`calibration='2026-11-06'` in the in-tree plugins): a manifest without it is ranked after
+from (`calibration='2026-11-06'` in most in-tree plugins): a manifest without it is ranked after
 every calibrated one, so estimates that were never measured cannot win.
