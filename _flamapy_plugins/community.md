@@ -26,7 +26,7 @@ The `sdd_metamodel` plugin (`flamapy-sdd`) compiles a feature model into a **Sen
 Diagram (SDD)** for **exact** analysis. SDD is a knowledge-compilation language (a subset of
 d-DNNF, strictly more succinct than OBDD in cases), so it supports exact polytime queries — model
 counting, consistency and conditioning — and can stay compact on models where a BDD blows up. It
-is built on top of the SAT metamodel's CNF using the [PySDD](https://github.com/wannesm/PySDD)
+is built on the CNF of the feature-model plugin's encoder (the same encoding as the SAT plugin) using the [PySDD](https://github.com/wannesm/PySDD)
 library.
 
 {: .highlight }
@@ -113,7 +113,7 @@ models, and `flamapy-dnnf` gives an **exact** count at scale.
 3. Check that it is found, e.g. with `which d4` (or `ls "$FLAMAPY_D4_PATH"`).
 
 If d4 cannot be found, every d-DNNF operation fails with
-`The d4 compiler was not found. Install d4 (https://github.com/crillab/d4) and expose it as "d4"
+`The d4 compiler was not found (or is not executable). Install d4 (https://github.com/crillab/d4) and expose it as "d4"
 on PATH or via the FLAMAPY_D4_PATH environment variable.` (the Python facade logs this error and
 returns `None`).
 

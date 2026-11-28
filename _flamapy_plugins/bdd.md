@@ -11,7 +11,7 @@ nav_order: 4
 {: .no_toc }
 
 The BDD model plugin provides the metaclases required to work with 
-SAT models and to transform feature models into BDD.
+BDD models and to transform feature models into BDD.
 {: .fs-6 .fw-300 }
 
 ## Table of contents
@@ -70,7 +70,7 @@ To install the `bdd_metamodel` plugin, follow these steps:
 
 ## Operations
 
-Currently, this plugin enables the following operations. Note that these operations are executed without a backend solver which makes them scalable and fast while having some limitations:
+Currently, this plugin enables the following operations:
 
 <ul>
   {% assign fm_operations = site.operations | where: "flamapy_bdd", true %}

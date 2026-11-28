@@ -15,6 +15,12 @@ This transformation is used to manipulate AFM serializations of feature models. 
 
 {% include flamapy.html %} relies on file extensions to identify which transformation is required. If you are not an expert we recommend to specify the correct extension for this file type. **The file extension for this file is .afm**
 
+AFM feature names start with a capital letter and contain only letters and digits, and attribute
+names only lowercase letters and digits, so the writer rewrites names to that shape; after
+`transform()` the writer's `mapping_names` and `mapping_attribute_names` give the original-to-written
+mapping. Typed features and feature cardinalities cannot be written and are rejected, and only the
+logical constraints are written (`A XOR B` becomes `NOT (A IFF B)`).
+
 ## Example of serialization
 
 This is an example of the serialization used by then

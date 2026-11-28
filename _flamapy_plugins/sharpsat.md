@@ -43,17 +43,18 @@ CryptoMiniSat family** that scale to far larger models:
 ### Features of the SharpSAT Metamodel Plugin
 
 1. **Approximate model counting**
-   - Uses ApproxMC (`pyapproxmc`) to estimate the number of valid configurations with
+   - Uses ApproxMC, through UniGen's binding (`pyunigen`), to estimate the number of valid configurations with
      probabilistic guarantees, scaling beyond exact enumeration or BDD compilation.
 
 2. **Almost-uniform sampling**
    - Uses UniGen (`pyunigen`) to draw configurations almost uniformly at random, honouring a
      partial configuration and with/without replacement.
 
-3. **Reuses the SAT CNF**
-   - The CNF (including the optional Tseytin encoding) is produced by reusing the SAT
-     metamodel's `FmToPysat` transformation, so counting and sampling are always projected
-     onto the feature variables — auxiliary variables never distort the results.
+3. **Shares the feature-model CNF encoder**
+   - The CNF (including the optional Tseytin encoding) is produced by the feature-model
+     plugin's CNF encoder (`ClauseSet`, the same one `FmToPysat` uses), with no dependency on
+     the SAT plugin. Counting and sampling are always projected onto the feature variables, so
+     auxiliary variables never distort the results.
 
 ### Installation instructions
 
@@ -67,7 +68,8 @@ To install the `sharpsat_metamodel` plugin, follow these steps:
      ```bash
      pip install flamapy-sharpsat
      ```
-     This also pulls in `pyapproxmc` and `pyunigen`.
+     This also pulls in `pyunigen` and `python-sat`. With the distribution, use the extra:
+     `pip install "flamapy[sharpsat]"`.
 
 ### Links
 
@@ -108,5 +110,5 @@ Currently, this plugin enables the following operations:
 ## Transformations supported
 
 The plugin provides a single Model-to-Model transformation, `FmToSharpSAT`, which builds the
-CNF of a feature model (reusing the SAT metamodel encoding). Counting and sampling then run
+CNF of a feature model with the feature-model plugin's CNF encoder (the same encoding as the SAT plugin). Counting and sampling then run
 directly on that CNF.

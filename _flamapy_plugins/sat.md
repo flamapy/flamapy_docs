@@ -70,7 +70,7 @@ To install the `pysat_metamodel` plugin, follow these steps:
 
 ## Operations
 
-Currently, this plugin enables the following operations. Note that these operations are executed without a backend solver which makes them scalable and fast while having some limitations:
+Currently, this plugin enables the following operations:
 
 <ul>
   {% assign fm_operations = site.operations | where: "flamapy_sat", true %}
@@ -113,7 +113,8 @@ Currently this plugins enables a set of TextToModel transformations (a.k.a Parse
 
 ## CNF encodings
 
-The transformation of a feature model into SAT converts cross-tree constraints into CNF. Besides the
-default distributive encoding, the framework offers an opt-in **Tseytin** encoding
-(`FmToPysat(fm, cnf_method='tseytin')`) that keeps complex constraints (e.g. long `XOR` chains) compact.
+The transformation of a feature model into SAT converts cross-tree constraints into CNF. The default
+encoding, `auto`, uses the distributive encoding for each constraint unless it would grow too
+large, and then the **Tseytin** encoding, which keeps complex constraints (e.g. long `XOR` chains)
+compact; `FmToPysat(fm, cnf_method='distributive')` or `cnf_method='tseytin'` forces one of them.
 See [CNF encodings (Tseytin)]({{ site.baseurl }}/framework/cnf_encodings) for details.
