@@ -115,7 +115,7 @@ planner:
 3. **Takes the cheapest**, with two rules in 2.9: plugins whose manifest names no calibration
    run (the d-DNNF plugin, third-party plugins without measured costs) are only chosen when no
    calibrated plugin qualifies, and the operation's historical default backend gets a bonus of
-   150 ms, so that on small models `auto` reproduces the historical routing. 3.0 drops the
+   150 ms, so that on small models `auto` reproduces the historical routing. 3.0 keeps the
    bonus.
 
 Approximate implementations (sharpSAT counting and sampling, the structural `core_features`

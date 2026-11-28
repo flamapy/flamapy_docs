@@ -15,14 +15,19 @@ Swagger, now part of the OpenAPI Initiative, is a powerful toolset for developin
 
 {% include flamapy.html %} offers a package that enable REST/SWAGGER access to the {% include flamapy.html %} facade. To use it, it is mandatoy to install this plugin appart. Take into account that it will add several dependencies. 
 
-The REST interface of 2.9 is published as a pre-release, `flamapy-rest` 2.9.0.devN; the stable
-`flamapy-rest` on PyPI is still 2.6.0, which pins `flamapy~=2.6.0` and would downgrade flamapy. The
-server's entry point (`app.py`) lives in the repository, so clone it and run the server from there:
+The server's entry point (`app.py`) lives in the repository, so clone it, install the package
+(`flamapy-rest` 2.9.0, which brings flamapy 2.9.0) and run the server from there:
 
 ```bash
 git clone https://github.com/flamapy/flamapy_rest.git && cd flamapy_rest
-pip install --pre flamapy-rest
+pip install flamapy-rest
 gunicorn --bind 0.0.0.0:8000 app:app
+```
+
+The easiest way is the published Docker image, which has everything installed:
+
+```bash
+docker run --rm -p 8000:8000 flamapy/flamapy-rest:v2.9.0
 ```
 
 Also a working version is available on onRender [HERE](https://flamapy-rest.onrender.com)
