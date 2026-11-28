@@ -151,9 +151,9 @@ Plugins found only through the legacy `flamapy.metamodels` namespace scan still 
   the variable). The SAT sampler is one of them: its configurations are valid but not drawn
   uniformly, and its results report `exact=False`. Plugins whose manifest names no calibration
   run are ranked after the calibrated ones, and the BDD plugin lists configurations only up to
-  50 features, measured on the benchmark corpus. In 2.9 the operation's historical default backend still
-  gets a bonus so that `auto` reproduces today's routing on plain Boolean models; 3.0 drops
-  the bonus and routes purely on the estimates. `last_result.planner` records the choice and
+  50 features, measured on the benchmark corpus. The operation's historical default backend gets a bonus
+  so that `auto` reproduces today's routing on plain Boolean models; 3.0 keeps the bonus when
+  the planner becomes the default router, so Boolean models stay on the 2.x backends. `last_result.planner` records the choice and
   its rationale.
 - **`OperationResult` / `run_and_wrap`** — `flamapy.core.execution.run_and_wrap` executes
   any operation and returns the envelope; useful for benchmarking and services.
