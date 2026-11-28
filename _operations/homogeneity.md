@@ -22,7 +22,7 @@ rest: true
 
 # Homogeneity
 **Description**: 
-Measures the uniformity of feature distributions across all valid configurations.
+Measures how similar the valid configurations are to each other: the mean, over all features, of the fraction of configurations that contain each feature. A homogeneity of 1 means that all products are identical.
 
 **Application**: 
 Useful for assessing whether certain features are consistently included or excluded in configurations, indicating stability or variability within the product line.

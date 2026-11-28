@@ -22,13 +22,13 @@ rest: true
 
 # False optional features
 **Description**: 
-Identifies features that appear to be optional but, due to constraints and dependencies in the feature model, must be included in every valid product configuration. These features are typically indicative of modeling errors.
+Identifies features that are modeled as optional but, due to the constraints of the feature model, are selected in every valid configuration in which their parent is selected. These features are typically indicative of modeling errors.
 
 **Application**: 
 Helps in debugging feature models to ensure that the optional features behave as intended.
 
 **Example**: 
-A feature that is marked as optional but is required by every product configuration due to a constraint with other mandatory features.
+An optional feature that a cross-tree constraint makes required whenever its parent is selected, for instance because a mandatory sibling requires it.
 
 
 ---

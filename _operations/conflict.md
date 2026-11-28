@@ -21,7 +21,7 @@ rest: true
 
 # Conflict
 **Description**: 
-Identifies conflicts within the feature model by detecting combinations of features that cannot coexist due to constraints.
+Explains why a configuration is not valid: it finds the minimal conflicts, the minimal subsets of the configuration's decisions that cannot hold together with the feature model's constraints (QuickXPlain). The result is two messages, the conflicts first and then the diagnoses that resolve them.
 
 **Application**: 
 Useful for debugging and ensuring the consistency of feature models by identifying conflicting feature combinations that violate constraints.

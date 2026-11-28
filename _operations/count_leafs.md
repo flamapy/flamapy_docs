@@ -44,7 +44,7 @@ flamapy count_leafs "path/to/feature/model"
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-# Identify atomic sets
+# Count the leaf features
 operation = fm.count_leafs()
 print(operation)
 ```

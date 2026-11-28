@@ -53,9 +53,14 @@ print(result)
 from flamapy.core.discover import DiscoverMetamodels
 # Initialize the discover metamodel
 dm = DiscoverMetamodels()
-# Call the operation. Transformations will be automatically executed
-result = dm.use_operation_from_file("Sampling", "path/to/feature/model")
-print(result)
+# Get the fm metamodel and transform it to SAT
+feature_model = dm.use_transformation_t2m("path/to/feature/model", 'fm')
+sat_model = dm.use_transformation_m2m(feature_model, "pysat")
+# The sample size must be set (it defaults to 0, which returns an empty sample)
+operation = dm.get_operation(sat_model, 'PySATSampling')
+operation.set_sample_size(10)
+operation.execute(sat_model)
+print(operation.get_result())
 ```
 ### Python flamapy framework **ADVANCED** usage
 ```python
@@ -68,6 +73,8 @@ feature_model = dm.use_transformation_t2m("path/to/feature/model", 'fm')
 bdd_model = dm.use_transformation_m2m(feature_model, "bdd")
 # Get the operation, in this case, the bdd version
 operation = dm.get_operation(bdd_model, 'BDDSampling')
+# Set the sample size (it defaults to 0, which returns an empty sample)
+operation.set_sample_size(10)
 # Execute the operation
 operation.execute(bdd_model)
 # Get and print the result

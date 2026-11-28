@@ -21,7 +21,7 @@ rest: true
 
 # Estimated number of configurations
 **Description**: 
-Provides an estimate of the total number of different configurations that can be produced from a feature model by considering all possible combinations of features.
+Provides an estimate of the total number of configurations of a feature model from its tree structure only: cross-tree constraints are ignored, so the result is an upper bound on the exact number of configurations.
 
 **Application**: 
 Useful for assessing the variability and potential complexity of the product line.

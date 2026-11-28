@@ -23,12 +23,12 @@ rest: true
 # Commonality
 
 **Description**: 
-Measures how often a feature appears in the configurations of a product line, usually expressed as a percentage. Features with high commonality are core features.
+Measures the fraction of the valid configurations of a product line that contain a given (partial) configuration, for instance a single selected feature. The result is a number between 0 and 1; a feature whose commonality is 1 is a core feature.
 
 **Application**: 
 Useful for identifying the most important features that are common across all configurations.
 
-**Example**: If a feature appears in 80 out of 100 possible product configurations, its commonality is 80%.
+**Example**: If a feature appears in 80 out of 100 possible product configurations, its commonality is 0.8.
 
 ---
 ## Code Examples
@@ -54,8 +54,8 @@ from flamapy.core.discover import DiscoverMetamodels
 # Initiallize the dicover metamodel
 dm = DiscoverMetamodels()
 # Call the operation. Transformations will be automatically executed; 
-# The BDD plugin provides the related BDDCommonalityFactor: the fraction of products
-# that include the given configuration
+# The BDD plugin computes it too: BDDCommonality (fm.commonality(cfg, backend="bdd") in the
+# facade; BDDCommonalityFactor is its legacy name)
 result = dm.use_operation_from_file(operation_name="PySATCommonality",
                                   file="path/to/feature/model", 
                                   configuration_file='path/to/configuration')

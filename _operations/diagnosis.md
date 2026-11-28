@@ -22,7 +22,7 @@ rest: true
 
 # Diagnosis
 **Description**: 
-Analyzes the feature model to identify and explain inconsistencies or errors, providing insights into potential fixes.
+Repairs a configuration that is not valid: it finds the minimal diagnoses, the minimal subsets of the configuration's decisions whose removal makes the rest consistent with the feature model's constraints (FastDiag). The result is two messages, the diagnoses first and then the conflicts.
 
 **Application**: 
 Useful for debugging and improving the reliability of feature models by diagnosing issues and suggesting corrective actions.

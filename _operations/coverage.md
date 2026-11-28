@@ -54,7 +54,7 @@ dm = DiscoverMetamodels()
 feature_model = dm.use_transformation_t2m("path/to/feature/model", 'fm')
 # Manually call a M2M transformation to PySAT
 sat_model = dm.use_transformation_m2m(feature_model, "pysat")
-# Build the configuration suite to analyse, e.g. with a random sample
+# Build the configuration suite to analyse, e.g. with a sample
 sampling = dm.get_operation(sat_model, 'PySATSampling')
 sampling.set_sample_size(10)
 sample = sampling.execute(sat_model).get_result()
