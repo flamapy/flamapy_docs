@@ -93,6 +93,12 @@ Currently this plugins enables a set of TextToModel transformations (a.k.a Parse
   {% endfor %}
 </ul>
 
+{: .note }
+> The plugin can also draw a compiled BDD as an image with `PNGWriter`, `SVGWriter` or
+> `PDFWriter` (`flamapy.metamodels.bdd_metamodel.transformations`), for instance
+> `PNGWriter('bdd.png', bdd_model).transform()`. They need Graphviz (the `dot` program) and
+> are only useful on small models.
+
 ### Text to model transformations
 <ul>
   {% assign transformations = site.transformations | where: "metamodel", "flamapy_bdd" %}
