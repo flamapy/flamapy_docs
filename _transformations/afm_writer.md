@@ -11,7 +11,7 @@ type: model_to_text
 
 # AFM writer
 
-This transformation is used to manipulate AFM serializations of feature models. It was used in the [fama](isa.us.es/fama) tool. FaMa-FW is a Framework for automated analyses of feature models integrating some of the most commonly used logic representations and solvers proposed in the literature (BDD, SAT and CSP solvers are implemented). FaMa is the first tool integrating different solvers for the automated analyses of feature models. It was implemented in Java and no longer maintained. 
+This transformation is used to manipulate AFM serializations of feature models. It was used in the [fama](https://github.com/diverso-lab/FaMA) tool. FaMa-FW is a Framework for automated analyses of feature models integrating some of the most commonly used logic representations and solvers proposed in the literature (BDD, SAT and CSP solvers are implemented). FaMa is the first tool integrating different solvers for the automated analyses of feature models. It was implemented in Java and no longer maintained. 
 
 {% include flamapy.html %} relies on file extensions to identify which transformation is required. If you are not an expert we recommend to specify the correct extension for this file type. **The file extension for this file is .afm**
 

@@ -47,7 +47,7 @@ Create a PR with this empty commit, from your new branch, to base repository's d
 
 ### Commit and push changes
 
-From this, any change you commit and push to your branch will be added to the PR. Keep [committing](#how-should-i-commit) until you finish developing your contribution and mention a maintainer so they can revise it. Check [this](#what-do-i-have-to-do-to-get-my-request-accepted) to know the requisites to get you request accepted.
+From this, any change you commit and push to your branch will be added to the PR. Keep [committing]({{site.baseurl}}/developing/contributing/branch_and_commit_guidelines#commit-guidelines) until you finish developing your contribution and mention a maintainer so they can revise it. Check [this]({{site.baseurl}}/developing/contributing/PR_acceptance_criteria) to know the requisites to get you request accepted.
 
 ## What can I contribute to?
 
