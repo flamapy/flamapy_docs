@@ -71,3 +71,10 @@ Compiles a feature model into a Sentential Decision Diagram (SDD) for exact anal
 ### dnnf_metamodel
 Exact analysis via d-DNNF knowledge compilation (configurations number, satisfiable) that scales to large industrial models. It relies on the [d4](https://github.com/crillab/d4) compiler, a native binary that **must be installed separately** (it has no PyPI package) and exposed as `d4` on `PATH` or via `FLAMAPY_D4_PATH`. Optional extra `flamapy[dnnf]`; see the [community plugins]({{site.baseurl}}/framework/plugins/community_plugins) page. [Github](https://github.com/flamapy/dnnf_metamodel)
 
+## External plugins
+
+Plugins developed and maintained outside the flamapy organization. They may use any license
+(see CONTRIBUTING) and are released on their own schedule.
+
+### flamapy-countless
+Exact d-DNNF backend built on the Rust knowledge compiler [countless](https://github.com/juaquicar/countless), shipped inside the wheel (no external binary): configurations number, satisfiable, commonality, core, dead and false-optional features, and uniform sampling. Licensed under the **AGPL-3.0-or-later**. See the [community plugins]({{site.baseurl}}/framework/plugins/community_plugins) page. [Github](https://github.com/juaquicar/countless)
