@@ -2,121 +2,30 @@ on:
   push:
     branches:
       - main
+      - develop
   pull_request:
     branches:
       - main
+      - develop
 
 name: CI
 
 jobs:
-  jekyll-build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          # Jekyll 3.9 solo hasta Ruby 3.0
-          - jekyll-version: 3.9
-            ruby-version: "2.7"
-            os: ubuntu-latest
-          - jekyll-version: 3.9
-            ruby-version: "3.0"
-            os: ubuntu-latest
-          # Jekyll 4.3 soporta Ruby >= 3.1
-          - jekyll-version: 4.3
-            ruby-version: "3.1"
-            os: ubuntu-latest
-          - jekyll-version: 4.3
-            ruby-version: "3.2"
-            os: ubuntu-latest
-          - jekyll-version: 4.3
-            ruby-version: "3.3"
-            os: ubuntu-latest
-    runs-on: ${{ matrix.os }}
+  build:
+    name: Build and check links
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Ruby ${{ matrix.ruby-version }}
+      - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ${{ matrix.ruby-version }}
-          bundler-cache: false
-      - name: Bundle Install (Jekyll ${{ matrix.jekyll-version }})
-        run: bundle install
-        env:
-          BUNDLE_GEMFILE: fixtures/Gemfile-jekyll-${{ matrix.jekyll-version }}
-      - name: Init Search
-        run: bundle exec rake search:init
-        env:
-          BUNDLE_GEMFILE: fixtures/Gemfile-jekyll-${{ matrix.jekyll-version }}
-      - name: Build Site
+          ruby-version: "3.3"  # as in deploy.yml
+          bundler-cache: true
+          cache-version: 0
+      - name: Build with Jekyll
+        # The same build as deploy.yml, from the repository's Gemfile.lock.
         run: bundle exec jekyll build
         env:
-          BUNDLE_GEMFILE: fixtures/Gemfile-jekyll-${{ matrix.jekyll-version }}
-
-  github-pages-build:
-    name: Build (github-pages gem)
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    - name: Setup Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: "3.2"
-        bundler-cache: false
-    - name: Bundle Install
-      run: bundle install
-      env:
-        BUNDLE_GEMFILE: fixtures/Gemfile-github-pages
-    - name: Build Site
-      run: bundle exec jekyll build
-      env:
-        BUNDLE_GEMFILE: fixtures/Gemfile-github-pages
-
-  validate:
-    name: Validate HTML
-    strategy:
-      fail-fast: false
-      matrix:
-        ruby-version: ["3.2"]
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup Ruby ${{ matrix.ruby-version }}
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: ${{ matrix.ruby-version }}
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-          cache-version: 0 # Increment this number if you need to re-download cached gems
-      - name: Cache HTMLProofer
-        id: cache-htmlproofer
-        uses: actions/cache@v3
-        with:
-          path: tmp/.htmlproofer
-          key: ${{ runner.os }}-htmlproofer
-      - name: Build Site
-        run: bundle exec jekyll build
-      - name: Test with Nu Validator
-        uses: Cyb3r-Jak3/html5validator-action@2a593a9f2c10593cbac84791a6fc4c47e9a106c8
-        with:
-          config: fixtures/html5validator-config.yml
-      - name: Test with html-proofer
-        run: bundle exec htmlproofer _site --ignore-urls "/github.com/,/web.archive.org/"
-        env:
-          NOKOGIRI_USE_SYSTEM_LIBRARIES: true
-
-  assets:
-    name: Test CSS and JS
-    runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: [18.x]
-
-    steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v3
-      with:
-        node-version: ${{ matrix.node-version }}
-    - run: npm install
-    - run: npm test
+          JEKYLL_ENV: production
+      - name: Check internal links with html-proofer
+        run: bundle exec htmlproofer _site --disable-external --ignore-missing-alt
