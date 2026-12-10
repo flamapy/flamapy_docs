@@ -159,6 +159,73 @@ operation.execute(dnnf_model)
 print(operation.get_result())
 ```
 
+## countless plugin (external)
+
+`flamapy-countless` is an **external plugin**, developed and maintained outside the flamapy
+organization by Juanma Quijada ([@juaquicar](https://github.com/juaquicar)). It adds an exact
+**d-DNNF** backend built on [countless](https://github.com/juaquicar/countless), a knowledge
+compiler written in Rust. Unlike `flamapy-dnnf`, it needs no external binary: the compiler ships
+inside the Python wheel (Linux, macOS and Windows; Python 3.11 or later).
+
+{: .highlight }
+> Repository
+>
+> ```
+> https://github.com/juaquicar/countless
+> ```
+
+{: .important }
+> `flamapy-countless` is licensed under the **AGPL-3.0-or-later**, not the LGPL-3.0 of flamapy.
+> It is not part of the flamapy distribution or of any `flamapy[...]` extra; installing it is
+> your choice, and its license applies to it. Issues and questions about the plugin go to its
+> own repository.
+
+### Operations
+
+`CountlessConfigurationsNumber` (exact, also with a partial configuration),
+`CountlessSatisfiable`, `CountlessSatisfiableConfiguration`, `CountlessCommonality`,
+`CountlessCoreFeatures`, `CountlessDeadFeatures`, `CountlessFalseOptionalFeatures`,
+`CountlessSampling` (uniform), `CountlessFeatureCounts` and
+`CountlessFeatureInclusionProbability`.
+
+The plugin works at the Boolean level with group cardinalities: typed features count as
+selected or not, and arithmetic, aggregate and string constraints are left out with a warning.
+Compilation stops with a `FlamaException` when the circuit exceeds `max_nodes` (4 million
+nodes by default, or the `FLAMAPY_COUNTLESS_MAX_NODES` environment variable).
+
+### Installation
+
+```
+pip install flamapy flamapy-countless
+```
+
+The plugin registers itself through the `flamapy.plugins` entry point, so once it is installed
+`backend='auto'` can choose it.
+
+### Usage
+
+Through the Python facade, pick the backend with `backend="countless"`:
+
+```python
+from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
+
+fm = FLAMAFeatureModel("path/to/feature/model")
+print(fm.configurations_number(backend="countless"))
+```
+
+Or through the framework, with the `countless` model extension:
+
+```python
+from flamapy.core.discover import DiscoverMetamodels
+
+dm = DiscoverMetamodels()
+feature_model = dm.use_transformation_t2m("path/to/feature/model", 'fm')
+countless_model = dm.use_transformation_m2m(feature_model, "countless")
+operation = dm.get_operation(countless_model, 'CountlessConfigurationsNumber')
+operation.execute(countless_model)
+print(operation.get_result())
+```
+
 ## BDD for colosal feature models
 
 The BDD model plugin provides the metaclases required to work with 
