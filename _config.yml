@@ -108,15 +108,15 @@ heading_anchors: true
 # Aux links for the upper right navigation
 aux_links:
   "Documentation":
-    - "//docs.flamapy.org"
+    - "https://docs.flamapy.org"
   "Try it":
-    - "//flamapy.org/try-it"
+    - "https://flamapy.org/try-it"
   "Community":
-    - "/community"
+    - "https://flamapy.org/community"
   "GitHub":
-    - "//github.com/flamapy/flamapy"
+    - "https://github.com/flamapy/flamapy"
   "Contact":
-    - "//flamapy.org/contact"
+    - "https://flamapy.org/contact"
 
 # Makes Aux links open in a new tab. Default is false
 aux_links_new_tab: false

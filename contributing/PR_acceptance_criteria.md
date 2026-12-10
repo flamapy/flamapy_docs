@@ -28,7 +28,7 @@ These practices are not mandatory, but consider that highly messy contributions 
 
 ## Descriptive pull requests
 
-* Keep your commits [atomic](#atomic-commits) and [descriptive](#descriptive-commit-messages).
+* Keep your commits [atomic]({{site.baseurl}}/developing/contributing/branch_and_commit_guidelines#descriptive-and-atomic-commits) and [descriptive]({{site.baseurl}}/developing/contributing/branch_and_commit_guidelines#descriptive-and-atomic-commits).
 * You PR should end up looking like a history of concurrent descriptive commits that add up functionality until the issue is resolved.
 
 ## Clean code
