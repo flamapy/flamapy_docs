@@ -77,4 +77,4 @@ Plugins developed and maintained outside the flamapy organization. They may use 
 (see CONTRIBUTING) and are released on their own schedule.
 
 ### flamapy-countless
-Exact d-DNNF backend built on the Rust knowledge compiler [countless](https://github.com/juaquicar/countless), shipped inside the wheel (no external binary): configurations number, satisfiable, commonality, core, dead and false-optional features, and uniform sampling. Licensed under the **AGPL-3.0-or-later**. See the [community plugins]({{site.baseurl}}/framework/plugins/community_plugins) page. [Github](https://github.com/juaquicar/countless)
+Exact d-DNNF backend built on the Rust knowledge compiler [countless](https://github.com/juaquicar/countless), shipped inside the wheel (no external binary): configurations number, satisfiable, commonality, core, dead and false-optional features, and uniform sampling. Licensed under MIT OR Apache-2.0 from version 0.2.0. See the [community plugins]({{site.baseurl}}/framework/plugins/community_plugins) page. [Github](https://github.com/juaquicar/countless)

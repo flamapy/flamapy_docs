@@ -174,11 +174,10 @@ inside the Python wheel (Linux, macOS and Windows; Python 3.11 or later).
 > https://github.com/juaquicar/countless
 > ```
 
-{: .important }
-> `flamapy-countless` is licensed under the **AGPL-3.0-or-later**, not the LGPL-3.0 of flamapy.
-> It is not part of the flamapy distribution or of any `flamapy[...]` extra; installing it is
-> your choice, and its license applies to it. Issues and questions about the plugin go to its
-> own repository.
+{: .note }
+> From version 0.2.0, `flamapy-countless` is licensed under **MIT OR Apache-2.0** (0.1.0 was
+> AGPL-3.0-or-later). It is an external plugin: it is not part of the flamapy distribution or of
+> any `flamapy[...]` extra, and issues and questions about it go to its own repository.
 
 ### Operations
 
