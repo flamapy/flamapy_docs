@@ -1,0 +1,18 @@
+# Only main may deploy to GitHub Pages, so a push to the branch of another version (docs-3.0...)
+# starts main's deploy workflow, which builds every version.
+name: Republish the site
+
+on:
+  push:
+    branches: ["docs-**"]
+
+permissions:
+  actions: write
+
+jobs:
+  republish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

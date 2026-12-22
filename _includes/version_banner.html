@@ -1,0 +1,6 @@
+{%- assign stable = site.data.versions.stable -%}
+{%- if site.docs_status == 'development' -%}
+<p class="version-banner note" role="note">This is the documentation of flamapy {{ site.docs_version }}, which is <strong>not released yet</strong>. The current version is <a href="/{{ stable }}/">{{ stable }}</a>.</p>
+{%- elsif site.docs_status == 'old' -%}
+<p class="version-banner warning" role="note">This is the documentation of flamapy {{ site.docs_version }}, <strong>an old version</strong>. The current version is <a href="/{{ stable }}/">{{ stable }}</a>.</p>
+{%- endif -%}
