@@ -1,3 +1,41 @@
+{%- comment -%}
+  site.data.versions is written by bin/build_versions.rb. A plain `jekyll build` or `serve` builds
+  one version, so it shows the version without a selector.
+{%- endcomment -%}
+{%- if site.data.versions -%}
+<style>
+  .version-selector { display: flex; align-items: center; padding: 0.5rem 1rem; }
+  .version-selector select { font: inherit; font-size: 0.875rem; color: inherit; padding: 0.25rem 0.375rem;
+    background: transparent; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
+</style>
+<div class="version-selector">
+  <select id="version-selector" aria-label="Version of the documentation" title="Version of the documentation" data-page="{{ page.url | escape }}">
+    {%- for entry in site.data.versions.versions -%}
+    {%- assign status = site.data.versions.status[entry.version] -%}
+    <option value="/{{ entry.version }}"{% if entry.version == site.docs_version %} selected{% endif %}>
+      v{{ entry.version }}{% if status == 'development' %} (dev){% elsif status == 'stable' %} (stable){% endif -%}
+    </option>
+    {%- endfor -%}
+  </select>
+</div>
+<script>
+  // Go to the same page in the other version, or to its home page when it does not have it.
+  (function () {
+    var selector = document.getElementById('version-selector');
+    var current = selector.value;
+    // The browser restores the last choice when the reader comes back with the back button.
+    window.addEventListener('pageshow', function () { selector.value = current; });
+    selector.addEventListener('change', function () {
+      var home = selector.value + '/';
+      var page = selector.value + selector.dataset.page;
+      fetch(page, { method: 'HEAD' })
+        .then(function (response) { location.href = response.ok ? page + location.hash : home; })
+        .catch(function () { location.href = home; });
+    });
+  })();
+</script>
+{%- else -%}
 <div class="d-flex flex-items-center px-3 text-small text-grey-dk-100" title="The flamapy version this documentation describes">
   Docs for flamapy&nbsp;<strong>{{ site.flamapy_version }}</strong>
 </div>
+{%- endif -%}
