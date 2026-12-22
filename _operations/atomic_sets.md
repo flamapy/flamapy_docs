@@ -23,7 +23,7 @@ rest: true
 # Atomic Sets
 
 **Description**: 
-This operation identifies atomic sets in a feature model. An atomic set is a group of features that always appear together across all configurations of the model. These sets help in simplifying and reducing the complexity of the model by grouping features that behave as a single unit. The default implementation (`FMAtomicSets`, used when no backend is given) reads the feature tree only and ignores cross-tree constraints, so its sets are approximate; `backend="sat"` (`PySATAtomicSets`) computes the exact atomic sets.
+This operation identifies atomic sets in a feature model. An atomic set is a group of features that always appear together across all configurations of the model. These sets help in simplifying and reducing the complexity of the model by grouping features that behave as a single unit. Without a backend, the [query planner](/tool/choosing_backend) chooses an exact implementation, such as `PySATAtomicSets` (`backend="sat"`). `FMAtomicSets` (`backend="fm"`) reads the feature tree only and ignores cross-tree constraints, so its sets are approximate.
 
 **Application**: 
 Useful for preprocessing feature models to make subsequent analyses more efficient.
