@@ -60,7 +60,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `attribute_optimization(self, objectives: Any, backend: Optional[str] = None, *, allow_approximate: Optional[bool] = None)`
+**Facade signature**: `attribute_optimization(self, objectives: Any, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None)`
 
 **Inputs**:
 

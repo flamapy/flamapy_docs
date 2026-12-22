@@ -80,7 +80,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `minimum_configuration(self, backend: Optional[str] = None, *, allow_approximate: Optional[bool] = None)`
+**Facade signature**: `minimum_configuration(self, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None)`
 
 **Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 

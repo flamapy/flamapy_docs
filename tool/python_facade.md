@@ -22,7 +22,8 @@ print(result.value)
 ```
 
 Every operation returns an `OperationResult`: `value` is the answer, and `backend`, `plugin`,
-`exact`, `planner`, `wall_time` and `model_hash` say where it comes from. An operation that cannot
+`exact`, `planner`, `wall_time` and `model_hash` say where it comes from. When `exact` is `False`,
+`caveats` [says why](/tool/choosing_backend#why-a-result-is-not-exact). An operation that cannot
 run raises a `FlamaException` (since 3.0; [migrating from 2.x](/developing/migrating_to_v3)).
 
 When more than one plugin implements an operation, the query planner picks the cheapest one that

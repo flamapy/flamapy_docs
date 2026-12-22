@@ -19,6 +19,10 @@ Glencoe has one decomposition per feature: a feature with several groups, or wit
 children, is rejected. `GlencoeWriter(path, model, apply_refactorings=True)` refactors a copy of the
 model first, adding abstract features that keep the configurations of the original features.
 
+Arithmetic, aggregate and string constraints cannot be written in this format: by default the
+writer raises a `FlamaException` for a model that has them, and with `boolean_only=True` it writes the
+Boolean part of the model and warns about the constraints left out. The UVL writer keeps every constraint.
+
 ---
 ## Code Examples
 ```python

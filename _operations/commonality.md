@@ -89,7 +89,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `commonality(self, configuration_path: str, backend: Optional[str] = None, *, allow_approximate: Optional[bool] = None)`
+**Facade signature**: `commonality(self, configuration_path: str, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None)`
 
 **Inputs**:
 

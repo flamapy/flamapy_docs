@@ -33,9 +33,14 @@ By using a common language like UVL, different tools and platforms can more easi
 
 {% include flamapy.html %} relies on file extensions to identify which transformation is required. If you are not an expert we recommend to specify the correct extension for this file type. **The file extension for this file is .uvl**
 
-By default the reader skips characters that the UVL lexer cannot read and reports each one with a
-`UserWarning`; `UVLReader(path, strict=True)` turns them into errors. Imported models are read with the
+The reader raises a `ParsingException` with the line and column of every syntax error, and a
+`MalformedModelError` for a [malformed model](/tool/choosing_backend#malformed-models), such as one
+that repeats a feature. `UVLReader(path, allow_malformed_model=True)` reads a malformed model anyway
+and lists its problems in the `malformations` of the feature model. Imported models are read with the
 same setting.
+
+Characters that the UVL lexer cannot read, such as the first `_` of `_Root_`, are skipped with a
+`UserWarning`.
 
 A snipet of how it looks like 
 ```

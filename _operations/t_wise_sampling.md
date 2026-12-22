@@ -82,7 +82,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `t_wise_sampling(self, t: int = 2, backend: Optional[str] = None, *, allow_approximate: Optional[bool] = None)`
+**Facade signature**: `t_wise_sampling(self, t: int = 2, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None)`
 
 **Inputs**:
 

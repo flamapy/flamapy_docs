@@ -17,7 +17,7 @@ already changed with respect to 2.6 (2.7 and 2.8 were development lines that wer
 
 Every `FLAMAFeatureModel` operation returns an `OperationResult` instead of the bare value (`True`,
 a list, an int). It carries the value and its provenance: which plugin and backend produced it,
-whether it is exact, the reasons of the planner, the model's canonical hash and the wall time.
+whether it is exact and, if not, why (`caveats`), the reasons of the planner, the model's canonical hash and the wall time.
 Append `.value` (or call `.unwrap()`):
 
 ```python
@@ -65,15 +65,43 @@ opt-in in 2.9 (`backend='auto'`). What to expect:
 ### A backend that does not support the whole model is refused
 
 Naming a backend below the model's language level (`sat` or `bdd` on a model with arithmetic
-constraints) raises `NoCompatibleBackendError`. With `allow_approximate=True` the backend analyses
-the part it supports, warns, and marks the result as not exact. This is the only use left for
-`allow_approximate`, so `FLAMAFeatureModel.plan()` no longer takes it.
+constraints) raises `NoCompatibleBackendError`. With `allow_partial_model=True` the backend analyses
+the part it supports, warns, and marks the result as not exact.
+
+This option was called `allow_approximate` in 2.9. It was renamed because it has nothing to do with
+approximate algorithms, which you choose by naming their backend. The old name still works in
+Python (with a `DeprecationWarning`), the CLI and REST, and so does `FLAMAPY_ALLOW_APPROXIMATE`, now
+`FLAMAPY_ALLOW_PARTIAL_MODEL`. `FLAMAFeatureModel.plan()` no longer takes it.
+
+### Malformed models are rejected
+
+A model that does not say clearly what its author meant raises a `MalformedModelError`, with the
+line numbers for UVL files. In 2.9 it was analysed, sometimes with a warning. See
+[Malformed models](/tool/choosing_backend#malformed-models) for what counts as malformed. To analyse
+such a model anyway, pass `allow_malformed_model=True`; the result is then marked as not exact.
+
+`UVLReader(path, strict=True)` is deprecated. It only concerned the characters that the UVL lexer
+skips, which are still reported with a warning.
+
+### Configurations are checked
+
+A configuration that names a feature that is not in the model is an error in every operation.
+In 2.9, `satisfiable_configuration` answered `False` and sampling ignored the feature. A value that
+the feature cannot take (`maybe` for a Boolean feature) and two different values for the same
+feature are errors too.
+
+### Writers do not drop constraints
+
+The Glencoe, AFM and FaMa XML writers reject a model with arithmetic, aggregate or string
+constraints, as the other writers have done since 2.9; `boolean_only=True` writes its Boolean part.
+`XMLWriter` (FaMa XML) also rejects the Boolean constraints that are not equivalent to requires and
+excludes relations; `skip_unsupported_constraints=True` leaves them out with a warning.
 
 ### The REST API answers 422 when an operation cannot run
 
 2.x answered `404`. The body of a successful response is still the bare value, and an operation
 whose answer is `None` returns `null` instead of an error. The `/plan` endpoints no longer take
-`allow_approximate`.
+`allow_approximate`. A malformed model answers `400`.
 
 ### Compiled models are cached on disk by default
 

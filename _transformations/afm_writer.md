@@ -18,8 +18,12 @@ This transformation is used to manipulate AFM serializations of feature models. 
 AFM feature names start with a capital letter and contain only letters and digits, and attribute
 names only lowercase letters and digits, so the writer rewrites names to that shape; after
 `transform()` the writer's `mapping_names` and `mapping_attribute_names` give the original-to-written
-mapping. Typed features and feature cardinalities cannot be written and are rejected, and only the
-logical constraints are written (`A XOR B` becomes `NOT (A IFF B)`).
+mapping. Typed features and feature cardinalities cannot be written and are rejected. `A XOR B` is
+written as `NOT (A IFF B)`.
+
+Arithmetic, aggregate and string constraints cannot be written in this format: by default the
+writer raises a `FlamaException` for a model that has them, and with `boolean_only=True` it writes the
+Boolean part of the model and warns about the constraints left out. The UVL writer keeps every constraint.
 
 ## Example of serialization
 

@@ -124,24 +124,64 @@ exact:
 
 ```python
 result = fm.core_features(backend="fm")
-result.exact   # False
+result.exact     # False
+result.caveats   # ('approximate algorithm',)
 ```
 
 ### Backends that support only part of the model
 
 A fixed backend that does not support the model's language level (for example `sat` on a model
 with arithmetic constraints) is refused with a `NoCompatibleBackendError`. With
-`allow_approximate=True` it analyses the part of the model it supports, warns, and marks the
+`allow_partial_model=True` it analyses the part of the model it supports, warns, and marks the
 result as not exact:
 
 ```python
-fm.satisfiable(backend="sat", allow_approximate=True)             # per call
-FLAMAFeatureModel(path, backend="sat", allow_approximate=True)    # per model
-# or FLAMAPY_ALLOW_APPROXIMATE=1 in the environment; allow_approximate=False on the model
+fm.satisfiable(backend="sat", allow_partial_model=True)             # per call
+FLAMAFeatureModel(path, backend="sat", allow_partial_model=True)    # per model
+# or FLAMAPY_ALLOW_PARTIAL_MODEL=1 in the environment; allow_partial_model=False on the model
 # overrides the variable
 ```
 
-This is all `allow_approximate` does: it does not change what the planner chooses.
+This is all `allow_partial_model` does: it does not change what the planner chooses. In 2.9 it was
+called `allow_approximate`, a name that still works.
+
+### Malformed models
+
+Some models can be read but do not say clearly what their author meant, so an analysis would have
+to guess. They raise a `MalformedModelError` when they are loaded, whatever the backend:
+
+- two features with the same name, or the same attribute twice in one feature,
+- a constraint on a feature or an attribute that is not declared,
+- an import whose file is not there.
+
+```
+Malformed model: feature 'A' is declared twice (lines 4 and 5).
+```
+
+This is unrelated to satisfiability. A model without products (`A` mandatory and the constraint
+`!A`) is well formed, and `satisfiable()` answers `False`. A feature may also use in a constraint an
+attribute that only other features declare, as in `Pizza.Price == sum(Price, Pizza)`.
+
+`allow_malformed_model=True` analyses the model anyway, with a warning, and marks the results as
+not exact:
+
+```python
+fm = FLAMAFeatureModel(path, allow_malformed_model=True)
+# or --allow_malformed_model in the CLI, or FLAMAPY_ALLOW_MALFORMED_MODEL=1 in the environment
+```
+
+### Why a result is not exact
+
+`result.exact` is `False` for any of the three reasons above, and `result.caveats` lists the ones
+that apply:
+
+| Question | What you control | Caveat |
+|---|---|---|
+| Is the algorithm exact? | the backend you name | `approximate algorithm` |
+| Does the backend support the whole model? | `allow_partial_model` | `partial model: the 'sat' backend ignored 1 constraint(s)` |
+| Is the model clearly written? | `allow_malformed_model` | `malformed model: feature 'A' is declared twice (lines 4 and 5)` |
+
+An exact result has no caveats.
 
 ## What you get in practice
 

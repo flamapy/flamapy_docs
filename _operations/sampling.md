@@ -86,7 +86,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `sampling(self, size: int, with_replacement: bool = False, backend: Optional[str] = None, *, allow_approximate: Optional[bool] = None)`
+**Facade signature**: `sampling(self, size: int, with_replacement: bool = False, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None)`
 
 **Inputs**:
 

@@ -52,13 +52,16 @@ curl -X POST http://localhost:8000/api/v1/operations/configurations_number \
 
 Without a `backend` field, the [query planner](/tool/choosing_backend) chooses among the exact
 implementations. The field works like the Python argument: the name of a backend, or `auto`.
-Name an approximate backend to use it. `allow_approximate=true` lets a named backend that does not
-support the whole model analyse the part it supports.
+Name an approximate backend to use it. `allow_partial_model=true` lets a named backend that does not
+support the whole model analyse the part it supports. A
+[malformed model](/tool/choosing_backend#malformed-models) answers `400` with the reason;
+`allow_malformed_model=true` analyses it anyway.
 
 The response body is the bare value of the envelope the facade returns, and the rest of the envelope
 comes back in headers: `X-Flamapy-Plugin`, `X-Flamapy-Backend`, `X-Flamapy-Exact`,
 `X-Flamapy-Planner` (the planner's choice and reasons, or `explicit`), `X-Flamapy-Wall-Time`,
-`X-Flamapy-Model-Hash` and `X-Flamapy-Artifact-Cache`.
+`X-Flamapy-Model-Hash` and `X-Flamapy-Artifact-Cache`. When the result is not exact,
+`X-Flamapy-Caveats` is a JSON list with the reasons.
 
 ```bash
 curl -i -X POST http://localhost:8000/api/v1/operations/configurations_number \
