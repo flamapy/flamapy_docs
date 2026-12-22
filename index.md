@@ -13,8 +13,7 @@ permalink: /
 Introducing {% include flamapy.html %}, the cutting-edge Python-based tool for Automated Analysis of Feature Models (AAFM) using UVL and more. {% include flamapy.html %} revolutionizes feature model analysis by integrating the strengths of previous AAFM tools with advanced multi-solver and multi-metamodel capabilities. 
 
 {: .note }
-> This documentation describes {% include flamapy.html %} **{{ site.flamapy_version }}**, the current
-> stable release: `pip install flamapy` installs it. What to change when coming from 2.x
+> This documentation describes {% include flamapy.html %} **{{ site.flamapy_version }}**. What to change when coming from 2.x
 > is in [Migrating to 3.0](developing/migrating_to_v3).
 
 [Get started now](getting-started){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
