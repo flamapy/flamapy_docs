@@ -24,6 +24,9 @@ Operations implemented by several plugins take `--backend sat|bdd|z3|auto`, plus
 <operation> <model>` shows the planner's choice without running the operation. See
 [Choosing the backend (query planner)](/tool/choosing_backend).
 
+`--timeout <seconds>` and `--memory_limit_mb <MB>` stop an operation that takes too long or too much
+memory. The exit status is 0 on success, 124 when the time runs out and 1 for any other error.
+
 ## Supported operations
 
 However, below, you can find a comprehensive list of the supported operations for the command line and code snipets if you want to run them:

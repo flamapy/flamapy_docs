@@ -23,6 +23,9 @@ result = dm.use_operation_from_file("PySATSatisfiable","path/to/feature/model")
 print(result)
 ```
 
+The name of a class, like `PySATSatisfiable`, runs that class. A generic name, like `Satisfiable`,
+lets the [query planner](/tool/choosing_backend) choose an exact implementation.
+
 ## Supported operations
 
 To run other operations that could be less tested, you have to look at their names in the GitHub repositories of the [plugins](/framework/plugins). However, most of the operations are already documented with code snippets.

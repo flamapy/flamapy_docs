@@ -112,6 +112,20 @@ planner:
 
 There is no preference for the backends of 2.x: the bonus that 2.9 gave them is gone.
 
+### When the chosen backend fails
+
+An estimate can be wrong. If the model of the chosen backend cannot be built, for example because
+its encoding is too large, the next exact one runs. With a [limit](#time-and-memory-limits), the
+same happens when its process crashes or runs out of memory. With a `timeout=` and no memory limit,
+if there is no answer after half of the time, the next backend starts alongside the first and
+whichever ends first gives the result. The `planner` field says what happened:
+
+```
+auto: pysat: estimated 34 ms (...); chosen after bdd: no result after 30.0 s
+```
+
+A backend that you name is never replaced.
+
 ### Approximate implementations
 
 Some implementations are approximate: sharpSAT counting and sampling, the structural
@@ -182,6 +196,39 @@ that apply:
 | Is the model clearly written? | `allow_malformed_model` | `malformed model: feature 'A' is declared twice (lines 4 and 5)` |
 
 An exact result has no caveats.
+
+## Time and memory limits
+
+Every analysis operation takes a time limit in seconds and a memory limit in MB:
+
+```python
+from flamapy.core.exceptions import MemoryLimitExceeded, OperationTimeout
+
+try:
+    fm.configurations_number(timeout=60, memory_limit_mb=4000)
+except OperationTimeout:
+    ...
+except MemoryLimitExceeded:
+    ...
+```
+
+```bash
+flamapy configurations_number valid_model.uvl --timeout 60 --memory_limit_mb 4000
+```
+
+The CLI exits with status 124 when the time runs out. The limits cover the construction of the
+backend model and the operation, not reading the file. They work by running both in a separate
+process, which is stopped at the limit, so:
+
+- the backend models built in that process are not kept in `fm`; compiled BDDs are still found in
+  the cache on disk,
+- memory is measured four times per second, so a fast operation can go over the limit for a moment,
+- on Windows, a script needs the usual `if __name__ == "__main__":` guard of `multiprocessing`, and
+  there is no memory limit,
+- in the browser (flamapy.ide) there are no processes, and passing a limit is an error.
+
+`run_async` takes them too. Without them a job runs in a thread, and one that is inside solver code
+cannot be interrupted: until it ends, calls to the same backend raise `BackendBusy`.
 
 ## What you get in practice
 

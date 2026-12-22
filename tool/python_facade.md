@@ -30,6 +30,9 @@ When more than one plugin implements an operation, the query planner picks the c
 gives an exact answer on the model; `backend=` names one instead. See
 [Choosing the backend (query planner)](/tool/choosing_backend).
 
+`timeout=` (seconds) and `memory_limit_mb=` stop an operation that takes too long or too much memory.
+See [Time and memory limits](/tool/choosing_backend#time-and-memory-limits).
+
 As you might notice, this interface is heavily inspired in the way [FAMILIAR](https://doi.org/10.1016/j.scico.2012.12.004) worked in the java 6 years 
 
 ## Supported operations

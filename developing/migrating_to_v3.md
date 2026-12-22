@@ -73,6 +73,37 @@ approximate algorithms, which you choose by naming their backend. The old name s
 Python (with a `DeprecationWarning`), the CLI and REST, and so does `FLAMAPY_ALLOW_APPROXIMATE`, now
 `FLAMAPY_ALLOW_PARTIAL_MODEL`. `FLAMAFeatureModel.plan()` no longer takes it.
 
+### Generic operation names give exact results in the framework API
+
+`DiscoverMetamodels().use_operation_from_file("CoreFeatures", path)` ran the first plugin with such
+an operation, which for some names was the approximate one of the fm plugin. A generic name
+(`CoreFeatures`, `Satisfiable`, `ConfigurationsNumber`...) now goes through the query planner, as in
+the facade: the result is exact, or a `NoCompatibleBackendError` says that no plugin can give it.
+The name of a class (`FMCoreFeatures`, `PySATCoreFeatures`) still runs that class.
+
+The models that a UVL file imports are now part of the model in the framework API too, as they
+already were in the facade.
+
+### The metrics operation is removed
+
+`metrics()` in the facade, the CLI and REST, and the classes `Metrics`, `FMMetrics`, `PySATMetrics`
+and `BDDMetrics` are gone. Each of its metrics can be computed on its own:
+
+| Metric | In 3.0 |
+|---|---|
+| Satisfiable; core, dead, variant, unique, pure optional and false-optional features; configurations and their number | the facade operation of that name |
+| Total and partial variability | `variability()`, a pair |
+| Homogeneity, product distribution, feature inclusion probabilities | `homogeneity()`, `product_distribution()`, `feature_inclusion_probability()` |
+| Descriptive statistics | `BDDProductDistribution().execute(bdd_model).descriptive_statistics()` |
+| Leaf features, branching factor, maximum depth | `leaf_features()`, `average_branching_factor()`, `max_depth()` |
+| Mandatory and optional features; alternative and or groups | `get_mandatory_features()`, `get_optional_features()`, `get_alternative_group_features()`, `get_or_group_features()` of `fm.fm_model` |
+| Mutex and cardinality groups | `is_mutex_group()`, `is_cardinality_group()` of each feature |
+| Abstract, compound, top and grouped features; children per feature | `is_abstract`, `is_leaf()`, `parent`, `get_children()` of each feature in `fm.fm_model.get_features()` |
+| Constraints of each kind | `get_constraints()`, `get_simple_constraints()`, `get_requires_constraints()`, `get_excludes_constraints()`, `get_complex_constraints()`, `get_pseudocomplex_constraints()`, `get_strictcomplex_constraints()` of `fm.fm_model` |
+| Constraints per feature | `get_features()` of each constraint |
+
+Ratios are the size of one list over the size of another.
+
 ### Malformed models are rejected
 
 A model that does not say clearly what its author meant raises a `MalformedModelError`, with the
@@ -89,6 +120,25 @@ A configuration that names a feature that is not in the model is an error in eve
 In 2.9, `satisfiable_configuration` answered `False` and sampling ignored the feature. A value that
 the feature cannot take (`maybe` for a Boolean feature) and two different values for the same
 feature are errors too.
+
+### Errors are FlamaExceptions
+
+- A missing file raises `InputFileNotFound`. It is also a `FileNotFoundError`, so code that catches
+  that one still works.
+- An input that is missing or of the wrong type (`sampling(size="ten")`) raises `InvalidInput`
+  before anything runs. It used to be a `TypeError` from inside a solver.
+- A feature that is not in the model raises `ElementNotFound` in the diagnosis operations, which
+  raised `KeyError`. The readers and writers no longer raise `ValueError` or `NotImplementedError`
+  for what they do not support.
+- The CLI prints every error on the standard error and exits with status 1. Some went to the
+  standard output, with status 0.
+
+### Time and memory limits
+
+Every analysis operation takes `timeout=` and `memory_limit_mb=`; see
+[Time and memory limits](/tool/choosing_backend#time-and-memory-limits). The `--timeout` option of the
+CLI uses it, so the operation is really stopped. After a job of `run_async` is cancelled inside solver code, other
+calls to its backend raise `BackendBusy` instead of waiting for it.
 
 ### Writers do not drop constraints
 
@@ -174,7 +224,7 @@ blow up (129 of the 1,538 benchmark models). What this changes for code that rea
   `BDDConfigurations`, seeded samples, the DDDMP/JSON/graph exports and `get_expression()` differ.
   `FmToBDD(fm, build="monolithic", var_order="model", reorder=False)` is the closest to 2.6. Invalid build options raise a `FlamaException` (still a
   `ValueError`). `PLModel.variables` is a list in feature-tree pre-order instead of a set.
-- **Metrics** from a backend model report the metrics of every metamodel the model can reach, and
+- **Metrics** (removed in 3.0) from a backend model report the metrics of every metamodel the model can reach, and
   skip (recording the reason in `Metrics.get_skipped()`) a metamodel whose plugin is unavailable
   or whose `max_features` the model exceeds, instead of raising.
 - **AFM writer**: XOR is written as `NOT (A IFF B)`, `read_relation` is an instance method and
