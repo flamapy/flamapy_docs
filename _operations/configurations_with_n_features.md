@@ -40,7 +40,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Replace 5 with the desired number of features
-result = fm.configurations_with_n_features(n=5)
+result = fm.configurations_with_n_features(n=5).value
 print(result)
 ```
 
@@ -75,12 +75,12 @@ print(result)
 |------|------|----------|---------|
 | `n` | int | yes | — |
 
-**Default backend**: bdd
+**Backend**: bdd
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| bdd_metamodel | yes | 1000 |
+| bdd | yes | 1000 |
 
 <!-- END GENERATED -->

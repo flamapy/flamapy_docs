@@ -44,7 +44,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Filter
-operation = fm.filter(("path/to/configuration"))
+operation = fm.filter(("path/to/configuration")).value
 print(operation)
 ```
 
@@ -97,12 +97,12 @@ print(result)
 |------|------|----------|---------|
 | `configuration_path` | str | yes | — |
 
-**Default backend**: sat
+**Backend**: sat
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_metamodel | yes | — |
+| pysat | yes | — |
 
 <!-- END GENERATED -->

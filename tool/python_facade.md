@@ -17,13 +17,16 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Pass backend="sat" | "bdd" | "z3" to choose the analysis plugin (use "sat" to force pysat in WASM environments)
-result = fm.satisfiable() 
-print(result)
+result = fm.satisfiable()
+print(result.value)
 ```
 
-Every operation that more than one plugin implements accepts `backend=`: a plugin name, or
-`"auto"` to let the query planner pick the cheapest plugin that can handle the model. After a
-call, `fm.last_result` tells which plugin ran it. See
+Every operation returns an `OperationResult`: `value` is the answer, and `backend`, `plugin`,
+`exact`, `planner`, `wall_time` and `model_hash` say where it comes from. An operation that cannot
+run raises a `FlamaException` (since 3.0; [migrating from 2.x](/developing/migrating_to_v3)).
+
+When more than one plugin implements an operation, the query planner picks the cheapest one that
+gives an exact answer on the model; `backend=` names one instead. See
 [Choosing the backend (query planner)](/tool/choosing_backend).
 
 As you might notice, this interface is heavily inspired in the way [FAMILIAR](https://doi.org/10.1016/j.scico.2012.12.004) worked in the java 6 years 

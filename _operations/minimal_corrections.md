@@ -44,7 +44,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # max_corrections bounds how many corrections are enumerated
-result = fm.minimal_corrections(max_corrections=5)
+result = fm.minimal_corrections(max_corrections=5).value
 print(result)
 ```
 
@@ -91,12 +91,12 @@ print(result)
 |------|------|----------|---------|
 | `max_corrections` | int | no | None |
 
-**Default backend**: pysat_diagnosis
+**Backend**: pysat_diagnosis
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_diagnosis_metamodel | yes | — |
+| pysat_diagnosis | yes | — |
 
 <!-- END GENERATED -->

@@ -14,8 +14,8 @@ Introducing {% include flamapy.html %}, the cutting-edge Python-based tool for A
 
 {: .note }
 > This documentation describes {% include flamapy.html %} **{{ site.flamapy_version }}**, the current
-> stable release: `pip install flamapy` installs it. The changes since 2.6.0, the previous release,
-> are listed in [Migrating to 3.0](developing/migrating_to_v3).
+> stable release: `pip install flamapy` installs it. What to change when coming from 2.x
+> is in [Migrating to 3.0](developing/migrating_to_v3).
 
 [Get started now](getting-started){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [View it on GitHub][flamapy repo]{: .btn .fs-5 .mb-4 .mb-md-0 }

@@ -44,7 +44,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Identify if it is a satisfiable configuration
-operation = fm.satisfiable_configuration(("path/to/configuration"), full_configuration=False)
+operation = fm.satisfiable_configuration(("path/to/configuration"), full_configuration=False).value
 print(operation)
 ```
 
@@ -99,14 +99,14 @@ print(result)
 | `configuration_path` | str | yes | — |
 | `full_configuration` | bool | no | False |
 
-**Default backend**: sat (selectable via `backend=`)
+**Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| z3_metamodel | yes | — |
-| pysat_metamodel | yes | — |
-| bdd_metamodel | yes | 1000 |
+| z3 | yes | — |
+| pysat | yes | — |
+| bdd | yes | 1000 |
 
 <!-- END GENERATED -->

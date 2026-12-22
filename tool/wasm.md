@@ -55,10 +55,10 @@ async function preparare_WASM(){
 
     await pyodide.runPythonAsync(`
         import micropip
-        await micropip.install("flamapy==2.9.0", deps=False)
-        await micropip.install("flamapy-fw==2.9.0")
-        await micropip.install("flamapy-fm==2.9.0")
-        await micropip.install("flamapy-sat==2.9.0")
+        await micropip.install("flamapy==3.0.0", deps=False)
+        await micropip.install("flamapy-fw==3.0.0")
+        await micropip.install("flamapy-fm==3.0.0")
+        await micropip.install("flamapy-sat==3.0.0")
         `)
 }
 ```
@@ -96,9 +96,9 @@ fm = FLAMAFeatureModel("uvlfile.uvl")
 
 # Force the sat backend: only the SAT plugin is installed above.
 if supports_backend(fm.${param}):
-    result = fm.${param}(backend="sat")
+    result = fm.${param}(backend="sat").value
 else:
-    result = fm.${param}()
+    result = fm.${param}().value
 
 if isinstance(result, Iterable):
     result = "<br>".join([f'P({i}): {p}' for i, p in enumerate(result, 1)])

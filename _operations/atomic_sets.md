@@ -45,7 +45,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Identify atomic sets
-result = fm.atomic_sets()
+result = fm.atomic_sets().value
 print(result)
 ```
 
@@ -77,13 +77,13 @@ print(result)
 
 **Facade signature**: `atomic_sets(self, backend: Optional[str] = None, *, allow_approximate: Optional[bool] = None)`
 
-**Default backend**: none (runs on the feature model) (selectable via `backend=`)
+**Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_metamodel | yes | — |
-| fm_metamodel | approximate | — |
+| pysat | yes | — |
+| fm | approximate | — |
 
 <!-- END GENERATED -->

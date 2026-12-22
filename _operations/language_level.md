@@ -50,7 +50,7 @@ Using the Python facade:
 ```python
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 
-result = FLAMAFeatureModel('model.uvl').language_level()
+result = FLAMAFeatureModel('model.uvl').language_level().value
 print(result)
 ```
 
@@ -60,12 +60,12 @@ print(result)
 
 **Facade signature**: `language_level(self)`
 
-**Default backend**: none (runs on the feature model)
+**Backend**: none (runs on the feature model)
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| fm_metamodel | yes | — |
+| fm | yes | — |
 
 <!-- END GENERATED -->

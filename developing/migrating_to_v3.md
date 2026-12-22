@@ -7,11 +7,109 @@ nav_order: 5
 
 # Migrating to flamapy 3.0
 
-Flamapy 2.9 is the **bridge release** towards 3.0. It follows 2.6.0, the previous release (2.7 and
-2.8 were development lines that were never published), keeps the calls of 2.6 working, and ships
-the groundwork for the 3.0 major release behind non-breaking seams. This page collects the
-results that 2.9 changes on purpose (bug fixes and one encoding default) and the changes 3.0 will
-make, so you can prepare while still on 2.x. It is updated as 3.0 lands.
+Flamapy 3.0 changes what the facade returns, how errors are reported and which backend runs by
+default. This page lists what to change when coming from 2.9, and below it the results that 2.9
+already changed with respect to 2.6 (2.7 and 2.8 were development lines that were never published).
+
+## Breaking changes in 3.0
+
+### Facade operations return an envelope
+
+Every `FLAMAFeatureModel` operation returns an `OperationResult` instead of the bare value (`True`,
+a list, an int). It carries the value and its provenance: which plugin and backend produced it,
+whether it is exact, the reasons of the planner, the model's canonical hash and the wall time.
+Append `.value` (or call `.unwrap()`):
+
+```python
+# 2.x
+result = fm.satisfiable()
+# 3.0
+result = fm.satisfiable().value
+```
+
+The CLI prints the value, and the provenance with `-v`.
+
+### Operation errors raise instead of returning None
+
+```python
+# 2.x
+if fm.commonality(config) is None:
+    ...  # something went wrong
+# 3.0
+from flamapy.core.exceptions import FlamaException
+try:
+    fm.commonality(config)
+except FlamaException as error:
+    ...
+```
+
+`raise_errors=True` is still accepted; `raise_errors=False` is ignored with a `DeprecationWarning`,
+and `FLAMAPY_RAISE_ERRORS` is no longer read. The CLI exits with status 1.
+
+### The query planner chooses the backend
+
+Calls that name no backend are routed by the [query planner](/tool/choosing_backend), which was
+opt-in in 2.9 (`backend='auto'`). What to expect:
+
+- The cheapest estimate wins. The bonus that 2.9 gave to the backends of 2.x is gone, so with
+  optional plugins installed an operation may run on another backend: counting goes to SDD on small
+  models when `flamapy-sdd` is installed. The value is the same; the order of a list may not be.
+- **The planner never chooses an approximate implementation.** In 2.9, `allow_approximate=True` let
+  it choose them; now name the backend, for example `core_features(backend='fm')` or
+  `configurations_number(backend='sharpsat')`.
+- It refuses a model that no installed plugin declares it can handle exactly, with a
+  `NoCompatibleBackendError`. Naming a backend skips the limit on the number of features.
+- To keep a backend of 2.x, name it in the call, in the model or in `FLAMAPY_BACKEND`. A backend
+  named for the model or in the variable now applies to `atomic_sets` and `commonality` too.
+
+### A backend that does not support the whole model is refused
+
+Naming a backend below the model's language level (`sat` or `bdd` on a model with arithmetic
+constraints) raises `NoCompatibleBackendError`. With `allow_approximate=True` the backend analyses
+the part it supports, warns, and marks the result as not exact. This is the only use left for
+`allow_approximate`, so `FLAMAFeatureModel.plan()` no longer takes it.
+
+### The REST API answers 422 when an operation cannot run
+
+2.x answered `404`. The body of a successful response is still the bare value, and an operation
+whose answer is `None` returns `null` instead of an error. The `/plan` endpoints no longer take
+`allow_approximate`.
+
+### Compiled models are cached on disk by default
+
+Set `FLAMAPY_NO_CACHE=1` to turn the cache off. `FLAMAPY_CACHE=1`, which turned it on in 2.9, is no
+longer read. `FLAMAPY_CACHE_DIR` and `FLAMAPY_CACHE_MAX_MB` (500 by default) configure it.
+
+### Plugins
+
+- **Entry points are required.** The scan of the `flamapy.metamodels` namespace is gone:
+
+  ```toml
+  [project.entry-points."flamapy.plugins"]
+  myplugin = "flamapy.metamodels.myplugin_metamodel"
+  ```
+
+- **The name of a plugin is its entry-point name**: `pysat`, `bdd`... instead of `pysat_metamodel`,
+  `bdd_metamodel`, also in results and in the output of `plan`. `get_plugin_by_name()` accepts the
+  old names during 3.x.
+- **Planner API**: `flamapy.core.planner.plan()` loses `allow_approximate`, and `PlannerPolicy`
+  loses `default_backend_bonus`.
+- **Manifests** can declare the share of the calibration models that did not finish
+  (`failure_curve`, `transformation_failure_curve`); see
+  [For plugin authors](/tool/choosing_backend#for-plugin-authors).
+
+### Imports that moved
+
+| 2.x | 3.0 |
+|---|---|
+| `LanguageLevel`, `MajorLevel`, `MinorLevel` from the fm metamodel | `flamapy.core.models.language_level` |
+| `FastDiag`, `QuickXPlain`, `HSDAG` and the labelers from `pysat_diagnosis_metamodel.operations.diagnosis` | `flamapy.core.reasoning` (`HSDAG` in its `hsdag.hsdag` module, the labelers in `hsdag.labeler`) |
+
+### Optional native BDD builder
+
+`pip install "flamapy-bdd[fast]"` installs flamapy-cudd, which `FmToBDD` then uses by default. The
+set of configurations is the same, but the variable order, and with it seeded samples and exports,
+may change. `FLAMAPY_BDD_BUILDER=python` keeps the previous builder.
 
 ## Behaviour changes in 2.9
 
@@ -56,7 +154,7 @@ blow up (129 of the 1,538 benchmark models). What this changes for code that rea
 
 ### Facade
 
-- `atomic_sets` and `commonality` accept `backend=`; in 2.x only a per-call `backend=` changes
+- `atomic_sets` and `commonality` accept `backend=`; in 2.9 only a per-call `backend=` changes
   them, not the model's default backend or `FLAMAPY_BACKEND`, so code that sets a default keeps
   its 2.6 results.
 
@@ -66,97 +164,8 @@ A failing operation still answers `404`, as in 2.6, now with its reason instead 
 result"; an unexpected error inside a plugin answers `500`. Responses carry the provenance of the result in
 `X-Flamapy-*` headers.
 
-## Announced breaking changes (3.0)
+### Optional solver extras
 
-### Facade and CLI return typed result envelopes
-
-Today every `FLAMAFeatureModel` method returns a bare value (`True`, a list, an int). In 3.0
-they return an `OperationResult` envelope carrying the value plus its provenance: which
-plugin and backend produced it, whether it is exact or approximate, the model's canonical
-hash, and the wall time.
-
-Migration is mechanical: append `.value` (or call `.unwrap()`).
-
-```python
-# 2.x
-result = fm.satisfiable()
-# 3.0
-result = fm.satisfiable().value
-```
-
-You can already see the envelope in 2.9: after any operation it is available as
-`fm.last_result`, and the CLI prints it with `flamapy <operation> <model> -v`.
-
-### Default backends apply to every selectable operation
-
-The model's default backend and `FLAMAPY_BACKEND` will also apply to `atomic_sets` and
-`commonality`, which follow only a per-call `backend=` in 2.x.
-
-### The REST API answers 422 when an operation cannot run
-
-2.x answers `404` with the reason; 3.0 uses `422`, in line with the raising facade.
-
-### Operation errors raise instead of returning None
-
-In 2.x, a failing operation logs the error and returns `None`. From 3.0 the underlying
-`FlamaException` is raised. 2.9 emits a `DeprecationWarning` whenever the None-swallowing
-path triggers. Opt into the 3.0 contract today with `FLAMAFeatureModel(path, raise_errors=True)`, or
-process-wide with `FLAMAPY_RAISE_ERRORS=1` (which also covers the producers such as
-`generate_random_feature_model`); `raise_errors=False` on a model overrides the variable.
-
-```python
-# 2.x
-if fm.commonality(config) is None:
-    ...  # something went wrong
-# 3.0
-from flamapy.core.exceptions import FlamaException
-try:
-    fm.commonality(config)
-except FlamaException as error:
-    ...
-```
-
-## Deprecations in 2.9
-
-### Namespace-scan plugin discovery
-
-Plugins should declare a `flamapy.plugins` entry point in their packaging metadata:
-
-```toml
-[project.entry-points."flamapy.plugins"]
-myplugin = "flamapy.metamodels.myplugin_metamodel"
-```
-
-Plugins found only through the legacy `flamapy.metamodels` namespace scan still work in 2.9
-(with a `DeprecationWarning`); the scan is removed in 3.0.
-
-## New, non-breaking machinery you can adopt today
-
-- **Capability manifests** — plugins declare a `MANIFEST` (`PluginManifest`) in their
-  package `__init__`: the language level they support (major level and minor levels such as
-  group cardinalities or string constraints), whether the plugin is available at all (e.g.
-  the d-DNNF plugin needs the `d4` binary), a plugin-wide `max_features` ceiling, the
-  estimated cost of building its model (`transformation_cost`, constant or per size bin),
-  and per operation the exactness, scale ceiling and cost (`cost` or a `cost_curve` of
-  estimated milliseconds per size bin, measured on the calibration models, named in
-  `calibration`). Plugins without one get a default that the planner ranks last.
-- **Query planner** — `backend='auto'` (per model, per call, or `FLAMAPY_BACKEND=auto`)
-  picks the backend per operation from the manifests: candidates are filtered by
-  availability, language level, scale and exactness, then ranked by the estimated cost of
-  building the backend model (free for the models the facade already built or has cached
-  as artifacts) plus the operation's cost at the model's size. Approximate implementations
-  (sharpSAT counting and sampling, the structural `core_features` and `atomic_sets` of the fm plugin) are only
-  candidates with `allow_approximate=True` (per call, per model, or
-  `FLAMAPY_ALLOW_APPROXIMATE=1`; an explicit `allow_approximate=False` on the model overrides
-  the variable). The SAT sampler is one of them: its configurations are valid but not drawn
-  uniformly, and its results report `exact=False`. Plugins whose manifest names no calibration
-  run are ranked after the calibrated ones, and the BDD plugin lists configurations only up to
-  50 features, measured on the benchmark corpus. The operation's historical default backend gets a bonus
-  so that `auto` reproduces today's routing on plain Boolean models; 3.0 keeps the bonus when
-  the planner becomes the default router, so Boolean models stay on the 2.x backends. `last_result.planner` records the choice and
-  its rationale.
-- **`OperationResult` / `run_and_wrap`** — `flamapy.core.execution.run_and_wrap` executes
-  any operation and returns the envelope; useful for benchmarking and services.
-- **Optional solver extras** — `pip install "flamapy[sharpsat]"`, `[dnnf]`, `[sdd]`, or
-  `[all-solvers]` add the optional backends; select them per call with
-  `backend='sharpsat'` (etc.) or per model with `FLAMAFeatureModel(path, backend=...)`.
+`pip install "flamapy[sharpsat]"`, `[dnnf]`, `[sdd]` or `[all-solvers]` add the optional backends
+(since 2.9). `flamapy.core.execution.run_and_wrap` executes any operation class and returns its
+envelope, which is useful for benchmarks and services.

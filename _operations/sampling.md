@@ -44,7 +44,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # size: number of configurations to sample; with_replacement defaults to False
-result = fm.sampling(size=10)
+result = fm.sampling(size=10).value
 print(result)
 ```
 
@@ -95,14 +95,14 @@ print(result)
 | `size` | int | yes | — |
 | `with_replacement` | bool | no | False |
 
-**Default backend**: bdd (selectable via `backend=`)
+**Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| sharpsat_metamodel | approximate | 2000 |
-| pysat_metamodel | approximate | — |
-| bdd_metamodel | yes | 1000 |
+| sharpsat | approximate | 2000 |
+| pysat | approximate | — |
+| bdd | yes | 1000 |
 
 <!-- END GENERATED -->

@@ -52,7 +52,7 @@ Or, more simply, through the facade (values are drawn from the ``[min_value, max
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 
 fm = FLAMAFeatureModel('model.uvl')
-model_with_attribute = fm.generate_random_attribute('cost', min_value=0, max_value=100)
+model_with_attribute = fm.generate_random_attribute('cost', min_value=0, max_value=100).value
 print(model_with_attribute)
 ```
 
@@ -71,12 +71,12 @@ print(model_with_attribute)
 | `max_value` | int | no | 100 |
 | `only_leaf_features` | bool | no | False |
 
-**Default backend**: none (runs on the feature model)
+**Backend**: none (runs on the feature model)
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| fm_metamodel | yes | — |
+| fm | yes | — |
 
 <!-- END GENERATED -->

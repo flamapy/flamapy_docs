@@ -43,7 +43,7 @@ flamapy product_distribution "path/to/feature/model"
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.product_distribution()
+result = fm.product_distribution().value
 print(result)
 ```
 
@@ -80,12 +80,12 @@ print(result)
 
 **Facade signature**: `product_distribution(self)`
 
-**Default backend**: bdd
+**Backend**: bdd
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| bdd_metamodel | yes | 1000 |
+| bdd | yes | 1000 |
 
 <!-- END GENERATED -->

@@ -16,7 +16,7 @@ Swagger, now part of the OpenAPI Initiative, is a powerful toolset for developin
 {% include flamapy.html %} offers a package that enable REST/SWAGGER access to the {% include flamapy.html %} facade. To use it, it is mandatoy to install this plugin appart. Take into account that it will add several dependencies. 
 
 The server's entry point (`app.py`) lives in the repository, so clone it, install the package
-(`flamapy-rest` 2.9.0, which brings flamapy 2.9.0) and run the server from there:
+(`flamapy-rest` 3.0.0, which brings flamapy 3.0.0) and run the server from there:
 
 ```bash
 git clone https://github.com/flamapy/flamapy_rest.git && cd flamapy_rest
@@ -27,7 +27,7 @@ gunicorn --bind 0.0.0.0:8000 app:app
 The easiest way is the published Docker image, which has everything installed:
 
 ```bash
-docker run --rm -p 8000:8000 flamapy/flamapy-rest:v2.9.0
+docker run --rm -p 8000:8000 flamapy/flamapy-rest:v3.0.0
 ```
 
 Also a working version is available on onRender [HERE](https://flamapy-rest.onrender.com)
@@ -50,26 +50,29 @@ curl -X POST http://localhost:8000/api/v1/operations/configurations_number \
 
 ### Choosing the backend over REST
 
-The `backend` field works like the Python argument: a plugin name, or `auto` to let the
-[query planner](/tool/choosing_backend) choose; `allow_approximate=true` also admits approximate
-implementations. The response body is the bare value, and the provenance the facade keeps in
-`last_result` comes back in headers: `X-Flamapy-Plugin`, `X-Flamapy-Backend`, `X-Flamapy-Exact`,
-`X-Flamapy-Planner` (the planner's choice and reasons under `auto`), `X-Flamapy-Wall-Time`,
+Without a `backend` field, the [query planner](/tool/choosing_backend) chooses among the exact
+implementations. The field works like the Python argument: the name of a backend, or `auto`.
+Name an approximate backend to use it. `allow_approximate=true` lets a named backend that does not
+support the whole model analyse the part it supports.
+
+The response body is the bare value of the envelope the facade returns, and the rest of the envelope
+comes back in headers: `X-Flamapy-Plugin`, `X-Flamapy-Backend`, `X-Flamapy-Exact`,
+`X-Flamapy-Planner` (the planner's choice and reasons, or `explicit`), `X-Flamapy-Wall-Time`,
 `X-Flamapy-Model-Hash` and `X-Flamapy-Artifact-Cache`.
 
 ```bash
 curl -i -X POST http://localhost:8000/api/v1/operations/configurations_number \
-  -F "model=@valid_model.uvl" -F "backend=auto"
+  -F "model=@valid_model.uvl"
 # X-Flamapy-Backend: bdd
-# X-Flamapy-Planner: auto: bdd: estimated 12 ms (transformation 11, operation 1), historical default backend
+# X-Flamapy-Planner: auto: bdd: estimated 20 ms (transformation 19, operation 1)
 # 816
 ```
 
 `POST /api/v1/operations/<operation>/plan` returns the planner's decision without running the
 operation (the facade's `plan()`). A call that cannot run (an unknown backend, invalid inputs,
-or no installed plugin able to handle the model) answers `404` with the reason, as in 2.6; 3.0
-will answer `422`. An unexpected error inside a plugin answers `500`. Setting `FLAMAPY_BACKEND=auto` in the server's environment makes `auto` the default
-for every call that does not name a backend.
+or no installed plugin able to answer exactly on the model) answers `422` with the reason (`404` in
+2.x). An unexpected error inside a plugin answers `500`. Setting `FLAMAPY_BACKEND` in the server's
+environment fixes the backend of every call that does not name one.
 
 ## Swagger operations
 

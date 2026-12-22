@@ -45,7 +45,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Pass backend="sat" | "bdd" | "z3" to choose the analysis plugin (use "sat" to force pysat in WASM environments)
-configurations = fm.configurations() 
+configurations = fm.configurations().value 
 print(configurations)
 ```
 
@@ -102,14 +102,14 @@ print(result)
 
 **Facade signature**: `configurations(self, backend: Optional[str] = None, *, allow_approximate: Optional[bool] = None)`
 
-**Default backend**: bdd (selectable via `backend=`)
+**Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| z3_metamodel | yes | 30 |
-| pysat_metamodel | yes | 30 |
-| bdd_metamodel | yes | 50 |
+| z3 | yes | 30 |
+| pysat | yes | 30 |
+| bdd | yes | 50 |
 
 <!-- END GENERATED -->

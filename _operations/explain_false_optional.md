@@ -43,7 +43,7 @@ flamapy explain_false_optional "path/to/feature/model" "FeatureName"
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.explain_false_optional("FeatureName")
+result = fm.explain_false_optional("FeatureName").value
 print(result)
 ```
 
@@ -80,12 +80,12 @@ print(result)
 |------|------|----------|---------|
 | `feature_name` | str | yes | — |
 
-**Default backend**: pysat_diagnosis
+**Backend**: pysat_diagnosis
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_diagnosis_metamodel | yes | — |
+| pysat_diagnosis | yes | — |
 
 <!-- END GENERATED -->

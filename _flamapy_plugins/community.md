@@ -61,7 +61,7 @@ Through the Python facade, pick the backend with `backend="sdd"`:
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 
 fm = FLAMAFeatureModel("path/to/feature/model")
-print(fm.configurations_number(backend="sdd"))
+print(fm.configurations_number(backend="sdd").value)
 ```
 
 Or through the framework, with the `sdd` model extension:
@@ -114,8 +114,8 @@ models, and `flamapy-dnnf` gives an **exact** count at scale.
 
 If d4 cannot be found, every d-DNNF operation fails with
 `The d4 compiler was not found (or is not executable). Install d4 (https://github.com/crillab/d4) and expose it as "d4"
-on PATH or via the FLAMAPY_D4_PATH environment variable.` (the Python facade logs this error and
-returns `None`).
+on PATH or via the FLAMAPY_D4_PATH environment variable.` (the Python facade raises it as a
+`FlamaException`; the query planner skips the plugin).
 
 ### Operations
 
@@ -143,7 +143,7 @@ Through the Python facade, pick the backend with `backend="dnnf"`:
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 
 fm = FLAMAFeatureModel("path/to/feature/model")
-print(fm.configurations_number(backend="dnnf"))
+print(fm.configurations_number(backend="dnnf").value)
 ```
 
 Or through the framework, with the `dnnf` model extension:
@@ -209,7 +209,7 @@ Through the Python facade, pick the backend with `backend="countless"`:
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 
 fm = FLAMAFeatureModel("path/to/feature/model")
-print(fm.configurations_number(backend="countless"))
+print(fm.configurations_number(backend="countless").value)
 ```
 
 Or through the framework, with the `countless` model extension:

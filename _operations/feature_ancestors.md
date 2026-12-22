@@ -45,7 +45,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Get the ancestors of a feature
-operation = fm.feature_ancestors("FeatureName")
+operation = fm.feature_ancestors("FeatureName").value
 print(operation)
 ```
 
@@ -79,12 +79,12 @@ print(result)
 |------|------|----------|---------|
 | `feature_name` | str | yes | — |
 
-**Default backend**: none (runs on the feature model)
+**Backend**: none (runs on the feature model)
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| fm_metamodel | yes | — |
+| fm | yes | — |
 
 <!-- END GENERATED -->

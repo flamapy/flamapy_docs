@@ -38,7 +38,7 @@ Diagnosing a feature model of a software application to identify and resolve con
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.diagnosis("path/to/configuration", "path/to/test_case")
+result = fm.diagnosis("path/to/configuration", "path/to/test_case").value
 print(result)
 ```
 
@@ -93,12 +93,12 @@ print(result)
 | `test_case_path` | str | no | None |
 | `max_diagnoses` | int | no | None |
 
-**Default backend**: pysat_diagnosis
+**Backend**: pysat_diagnosis
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_diagnosis_metamodel | yes | — |
+| pysat_diagnosis | yes | — |
 
 <!-- END GENERATED -->

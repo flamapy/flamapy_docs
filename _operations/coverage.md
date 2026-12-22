@@ -39,8 +39,8 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Measure the pairwise (t=2) coverage of a configuration suite
-sample = fm.sampling(size=10)
-result = fm.coverage(sample, t=2)
+sample = fm.sampling(size=10).value
+result = fm.coverage(sample, t=2).value
 print(result)
 ```
 
@@ -83,12 +83,12 @@ print(result)
 | `configurations` | Any | yes | — |
 | `t` | int | no | 2 |
 
-**Default backend**: sat
+**Backend**: sat
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_metamodel | yes | — |
+| pysat | yes | — |
 
 <!-- END GENERATED -->

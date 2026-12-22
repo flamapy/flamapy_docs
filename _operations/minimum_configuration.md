@@ -43,7 +43,7 @@ flamapy minimum_configuration "path/to/feature/model"
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.minimum_configuration()
+result = fm.minimum_configuration().value
 print(result)
 ```
 
@@ -82,12 +82,12 @@ print(result)
 
 **Facade signature**: `minimum_configuration(self, backend: Optional[str] = None, *, allow_approximate: Optional[bool] = None)`
 
-**Default backend**: sat (selectable via `backend=`)
+**Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_metamodel | yes | — |
+| pysat | yes | — |
 
 <!-- END GENERATED -->

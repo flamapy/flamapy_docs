@@ -18,14 +18,9 @@ nav_order: 6
 Most analysis operations are implemented by more than one plugin: `satisfiable` by the SAT,
 BDD, SDD, d-DNNF and Z3 plugins, `configurations_number` by BDD, SDD, d-DNNF, sharpSAT, SAT and
 Z3, and so on.
-Every operation has a historical default (`satisfiable`, `core_features`, `dead_features`,
-`false_optional_features` and `satisfiable_configuration` run on SAT; `configurations_number`,
-`configurations` and `sampling` on BDD), and you can always name a backend yourself. The
-*query planner* is a third option: it picks the backend per call from what the installed plugins
-declare about themselves.
-
-**The planner is opt-in in 2.9.** Nothing changes unless you ask for `auto`. It becomes the
-default in 3.0.
+The *query planner* picks the backend of each call from what the installed plugins declare about
+themselves. **Since 3.0 it runs by default**; you can always name a backend yourself. It only
+chooses exact implementations.
 
 ## The three ways to pick a backend
 
@@ -34,63 +29,61 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 
 fm = FLAMAFeatureModel("valid_model.uvl")
 
-fm.configurations_number()               # 1. the operation's default backend (bdd)
-fm.configurations_number(backend="sat")  # 2. a fixed backend: "sat", "bdd", "z3",
+fm.configurations_number()               # 1. the planner decides
+fm.configurations_number(backend="auto") # 2. the same, said explicitly
+fm.configurations_number(backend="sat")  # 3. a fixed backend: "sat", "bdd", "z3", "fm",
                                          #    "sdd", "sharpsat" or "dnnf" when installed
-fm.configurations_number(backend="auto") # 3. the planner decides
 ```
 
-`auto` can also be set once for a model, or for the whole process:
+A backend can also be fixed once for a model, or for the whole process:
 
 ```python
-fm = FLAMAFeatureModel("valid_model.uvl", backend="auto")   # every call of this model
+fm = FLAMAFeatureModel("valid_model.uvl", backend="bdd")   # every call of this model
 ```
 
 ```bash
-export FLAMAPY_BACKEND=auto      # every FLAMAFeatureModel and every CLI call
-flamapy satisfiable valid_model.uvl --backend auto   # or per CLI call
+export FLAMAPY_BACKEND=bdd      # every FLAMAFeatureModel and every CLI call
+flamapy satisfiable valid_model.uvl --backend bdd   # or per CLI call
 ```
 
 A per-call `backend=` always wins over the model's setting, which wins over the environment
-variable. Operations that only one plugin implements (for example `explain_void_model`, which
-needs the diagnosis plugin) ignore the setting and run where they always did. `atomic_sets` and
-`commonality`, which take `backend=` since 2.9, follow only a per-call `backend=` in 2.x, so a
-default set for the model or the process does not change their 2.6 results.
+variable; `backend="auto"` in a call goes back to the planner. Operations that only one plugin
+implements (for example `explain_void_model`, which needs the diagnosis plugin) ignore the
+setting.
 
 ## Seeing what was chosen
 
-After any call, `fm.last_result` holds the provenance of the result. Under `auto`, its
-`planner` field tells which backend was picked and why; with a fixed backend it says
-`explicit`, and with the default it is `None`.
+Every operation returns an envelope with the value and its provenance (also kept in
+`fm.last_result`). Its `planner` field tells which backend was picked and why; with a fixed backend
+it says `explicit`.
 
 ```python
-fm = FLAMAFeatureModel("valid_model.uvl", backend="auto")
+fm = FLAMAFeatureModel("valid_model.uvl")
 
-fm.satisfiable()
-fm.last_result.backend   # 'pysat'
-fm.last_result.planner   # 'auto: pysat: estimated 2 ms (transformation 1, operation 1),
-                         #  historical default backend'
+result = fm.satisfiable()
+result.value     # True
+result.backend   # 'pysat'
+result.exact     # True
+result.planner   # 'auto: pysat: estimated 2 ms (transformation 1, operation 1)'
 
-fm.configurations_number()
-fm.last_result.planner   # 'auto: bdd: estimated 12 ms (transformation 11, operation 1),
-                         #  historical default backend'
+fm.configurations_number().planner
+# 'auto: bdd: estimated 20 ms (transformation 19, operation 1)'
 
-fm.configurations_number()   # the BDD is already built: nothing to pay for it
-fm.last_result.planner   # 'auto: bdd: estimated 1 ms (transformation 0, operation 1),
-                         #  bdd model already built, historical default backend'
+fm.configurations_number().planner   # the BDD is already built: nothing to pay for it
+# 'auto: bdd: estimated 1 ms (transformation 0, operation 1), bdd model already built'
 ```
 
 The CLI prints the same information with `-v`, and `flamapy plan` shows the decision without
 running the operation:
 
 ```
-$ flamapy plan configurations_number valid_model.uvl     # with flamapy[sdd] installed
+$ flamapy plan configurations_number valid_model.uvl
 operation:            configurations_number
-chosen backend:       bdd_metamodel (extension 'bdd')
+chosen backend:       bdd (extension 'bdd')
 transformation chain: fm -> bdd
-estimated cost:       12 ms (heuristic)
-rationale:            bdd: estimated 12 ms (transformation 11, operation 1), historical default backend
-alternatives:         sdd_metamodel, pysat_metamodel, z3_metamodel
+estimated cost:       20 ms (heuristic)
+rationale:            bdd: estimated 20 ms (transformation 19, operation 1)
+alternatives:         pysat, z3
 ```
 
 ## How the decision is made
@@ -99,109 +92,139 @@ Each plugin ships a *manifest* describing what it can do (see
 [the framework page on plugins](/framework/plugins)). For an operation on a given model the
 planner:
 
-1. **Keeps the plugins that implement the operation and can handle the model**: the plugin
-   must be usable (the d-DNNF plugin declares itself unavailable without the `d4` binary),
-   support the model's language level (a model with string constraints or aggregate functions
-   only fits Z3; group cardinalities fit every solver), and accept the model's size (each
-   plugin declares the number of features beyond which it does not finish: 1,000 for the BDD
-   plugin, 2,000 for SDD and sharpSAT, 30 for SAT and Z3 operations that enumerate every
-   configuration, 50 for listing configurations with the BDD).
+1. **Keeps the plugins that can answer exactly**: the plugin must implement the operation, be
+   usable (the d-DNNF plugin declares itself unavailable without the `d4` binary), give exact
+   results, support the model's language level (a model with string constraints or aggregate
+   functions only fits Z3; group cardinalities fit every solver), and accept the model's size.
+   Each plugin declares the number of features beyond which it is not worth trying: 1,000 for the
+   BDD plugin, 2,000 for SDD and sharpSAT, 30 for the SAT and Z3 operations that enumerate every
+   configuration, 50 for listing configurations with the BDD.
 2. **Estimates the time of each candidate**: the cost of building the plugin's model from the
    feature model (free when this `FLAMAFeatureModel` already built it, or when it is in the
-   artifact cache, which is opt-in: `FLAMAPY_CACHE=1`) plus the cost of the operation at the model's size. The estimates are
-   milliseconds measured on a calibration corpus (synthetic models of 20 to 10,000 features at
-   two constraint densities, plus JHipster and busybox); they are worst cases, so the actual
+   artifact cache, on by default since 3.0) plus the cost of the operation at the model's size.
+   The estimates are milliseconds measured on 1,597 models, see
+   [below](#measured-costs-per-plugin-30). They are pessimistic (90th percentile), so the actual
    run is usually faster, and they only need to be right relative to each other.
-3. **Takes the cheapest**, with two rules in 2.9: plugins whose manifest names no calibration
-   run (the d-DNNF plugin, third-party plugins without measured costs) are only chosen when no
-   calibrated plugin qualifies, and the operation's historical default backend gets a bonus of
-   150 ms, so that on small models `auto` reproduces the historical routing. 3.0 keeps the
-   bonus.
+3. **Takes the cheapest.** Two details: plugins whose manifest names no calibration run
+   (third-party plugins without measured costs) are only chosen when no calibrated plugin
+   qualifies; and when the estimates reach the 300-second limit of the calibration, which means
+   "may not finish", the plugin that failed on fewer models of that size goes first.
 
-Approximate implementations (sharpSAT counting and sampling, the structural `core_features`
-and `atomic_sets` of the fm plugin, which ignore cross-tree constraints, and the SAT sampler,
-which returns valid configurations in the solver's order instead of uniformly at random) are
-never chosen unless you allow them. `allow_approximate` has no effect with any other backend than `auto`:
+There is no preference for the backends of 2.x: the bonus that 2.9 gave them is gone.
+
+### Approximate implementations
+
+Some implementations are approximate: sharpSAT counting and sampling, the structural
+`core_features` and `atomic_sets` of the fm plugin, which ignore the cross-tree constraints, and
+the SAT sampler, which returns valid configurations in the solver's order instead of uniformly at
+random. **The planner never chooses them.** They can be wrong more often than one expects: on the
+calibration models, the structural core features differ from the exact ones on 17% of the models,
+and the structural atomic sets on 26%. To use one, name its backend; the result says it is not
+exact:
 
 ```python
-fm.core_features(allow_approximate=True)                     # per call
-FLAMAFeatureModel(path, backend="auto", allow_approximate=True)   # per model
+result = fm.core_features(backend="fm")
+result.exact   # False
+```
+
+### Backends that support only part of the model
+
+A fixed backend that does not support the model's language level (for example `sat` on a model
+with arithmetic constraints) is refused with a `NoCompatibleBackendError`. With
+`allow_approximate=True` it analyses the part of the model it supports, warns, and marks the
+result as not exact:
+
+```python
+fm.satisfiable(backend="sat", allow_approximate=True)             # per call
+FLAMAFeatureModel(path, backend="sat", allow_approximate=True)    # per model
 # or FLAMAPY_ALLOW_APPROXIMATE=1 in the environment; allow_approximate=False on the model
 # overrides the variable
 ```
 
-`fm.last_result.exact` is `False` when an approximate implementation produced the result.
+This is all `allow_approximate` does: it does not change what the planner chooses.
 
 ## What you get in practice
 
-With the plugins of the `flamapy` distribution (SAT, BDD, Z3) and `auto`, on the calibration
-models:
+With the plugins of the `flamapy` distribution (SAT, BDD, Z3):
 
-| Model | satisfiable, core/dead, false-optional, satisfiable_configuration | configurations_number, commonality | configurations | sampling |
+| Model | satisfiable, core/dead, false-optional, satisfiable_configuration, atomic_sets | configurations_number, commonality | configurations | sampling |
 |---|---|---|---|---|
 | Boolean, up to 50 features | SAT | BDD | BDD | BDD |
 | Boolean, 51 to 1,000 features | SAT | BDD | refused | BDD |
-| Boolean, more than 1,000 features | SAT | refused | refused | refused (SAT with `allow_approximate`) |
-| Typed attributes, strings, aggregates | Z3 | counting: Z3 up to 30 features; commonality: refused | Z3 up to 30 features | refused |
+| Boolean, more than 1,000 features | SAT | refused | refused | refused |
+| Typed attributes, strings, aggregates | Z3 (atomic_sets: refused) | counting: Z3 up to 30 features; commonality: refused | Z3 up to 30 features | refused |
+
+With flamapy-cudd installed (`pip install "flamapy-bdd[fast]"`), counting on models of up to 25
+features goes to SAT: starting the native BDD builder costs more than enumerating so few products.
 
 `refused` means that no installed plugin declares that it finishes on a model of that size.
 Listing every configuration is limited by how many there are rather than by the BDD: about
 1 KB and 3 µs per configuration, so a million already needs 1 GB. On the SoSyM benchmark
 corpus, 76% of the UVLHub models of 31 to 50 features have at most a million configurations
-and only 36% of those of 51 to 75, hence the 50-feature limit. With `allow_approximate=True`,
-sampling beyond the BDD's reach falls back to the SAT sampler, whose configurations are valid
-but not uniformly drawn (`last_result.exact` is `False`).
+and only 36% of those of 51 to 75, hence the 50-feature limit. Beyond the
+BDD's reach, `sampling(size, backend="sat")` still returns valid configurations, but not uniformly
+drawn.
 
-Installing `flamapy-sdd` adds a counter that scales further than the BDD on sparse models: the
-planner moves counting to SDD on many models from about 200 features on, and up to 2,000
-features. `flamapy-sharpsat` adds approximate counting and sampling for the models nothing else
-can handle, on `allow_approximate=True`.
+Two optional plugins count further than the BDD. `flamapy-sdd` is the cheapest counter on small
+models and counts up to 2,000 features. `flamapy-dnnf`, with the `d4` compiler installed, takes over
+from about 200 features on and has no feature limit: 90% of the calibration models of 2,001 to
+5,000 features were counted within 300 seconds, and about three quarters of those of up to
+10,000.
+`flamapy-sharpsat` adds approximate counting and sampling with `backend="sharpsat"`.
 
-When no installed plugin can run the operation, the planner refuses with the reason for every
-candidate. In 2.9 the facade logs it and returns `None` (as it does for any operation error;
-3.0 raises the `NoCompatibleBackendError`), and `flamapy plan` prints it:
+When no installed plugin can run the operation exactly, the planner refuses with the reason for
+every candidate: the facade raises `NoCompatibleBackendError`, and `flamapy plan` prints it:
 
 ```
-$ flamapy plan configurations_number betty_5000.uvl
-No compatible backend: No installed backend can run 'configurations_number' on this model
-(Major: BOOLEAN, Minor: {}, 5000 features): bdd: model has 5000 features, declared limit is
-1000; sdd: model has 5000 features, declared limit is 2000; pysat: model has 5000 features,
-declared limit is 30; ...
+$ flamapy plan sampling betty_1500.uvl
+No compatible backend: No installed backend can run 'sampling' on this model (Major: BOOLEAN,
+Minor: {}, 1500 features): pysat: approximate, never chosen automatically (name the backend to
+use it); bdd: model has 1500 features, declared limit is 1000
 ```
 
-A fixed backend is never refused: `fm.configurations_number(backend="bdd")` on that model
-simply tries, as it always did.
+A fixed backend is never refused for the size of the model:
+`fm.configurations_number(backend="bdd")` on a larger model simply tries.
 
-## Measured limits per plugin (2.9)
+## Measured costs per plugin (3.0)
 
-The numbers behind the manifests, measured on 2026-11-06 on macOS with `dd`'s pure-Python engine
-(what `dd` installs on macOS, Windows and Pyodide; its Linux x86_64 wheels include CUDD, which
-is faster, so on Linux the BDD figures are pessimistic), z3 4.14, PySDD and ApproxMC/UniGen. Times are the worst of the two constraint
-densities at that size, in milliseconds; a dash means the size was not measured because a
-smaller model already hit the cap.
+The numbers behind the manifests come from a run finished on 2026-12-20: 1,597 models of 3 to
+18,616 features (the UVL corpus of our journal benchmark plus synthetic models of up to 10,000
+features), on Linux (Intel i9-9900K), one process per model with 300 seconds per step and 8 GB of
+memory. Each value is the 90th percentile of the models of that size, in milliseconds, counting a
+failure as the limit. *limit* means that more than 10% of the models did not finish; the share that
+failed is in parentheses.
 
-| Plugin, operation | 100 f | 200 f | 500 f | 1,000 f | 2,000 f | 10,000 f | Limit |
-|---|---|---|---|---|---|---|---|
-| SAT, build model | 0.5 | 1 | 2 | 4 | 8 | 46 | none |
-| SAT, satisfiable / core / dead | 0.1 | 0.3 | 0.8 | 2 | 4 | 68 | none |
-| SAT, false_optional_features | 0.5 | 0.7 | 2 | 6 | 12 | 301 | none |
-| SAT, pairwise (t-wise) sampling | 315 | 1,201 | 55,766 | 394,168 | timeout | — | none (only implementation) |
-| BDD, build model | 23 | 204 | 384 or timeout | 1,693 or 32,336 | — | — | 1,000 features |
-| BDD, any query once built | ≤ 3 | ≤ 42 | ≤ 72 | ≤ 303 | — | — | |
-| SDD, build model | 5 | 10 | 7,515 | 55 or timeout | 266 (sparse only) | — | 2,000 features |
-| SDD, configurations_number | 0.0 | 0.1 | 66 | 1 | 9 | — | |
-| SDD, core / dead features | 1 | 5 | 40,555 / timeout | 82 | 22,837 | — | |
-| sharpSAT, configurations_number | 104 | 1,641 | 50,146 or timeout | 1,487 | 7,943 | — | 2,000 features, approximate |
-| Z3, build model | 6 | 9 | 24 | 32 | 64 | 253 | none |
-| Z3, satisfiable / core / dead | 1 | 3 | 9 | 19 | 39 | 102 | none |
-| Z3, false_optional_features | 3 | 8 | 29 | 102 | 423 | 10,984 | none |
-| any, configurations / counting by enumeration (SAT, Z3) | | | | | | | 30 features |
+| Plugin, operation | ≤ 50 f | ≤ 100 f | ≤ 200 f | ≤ 500 f | ≤ 1,000 f | ≤ 2,000 f | ≤ 10,000 f | Feature limit |
+|---|---|---|---|---|---|---|---|---|
+| SAT, build model | 1 | 2 | 5 | 22 | 110 | 110 | 430 | none |
+| SAT, satisfiable | 1 | 2 | 3 | 15 | 61 | 71 | 830 | none |
+| SAT, core / dead | 1 | 1 | 2 | 3 | 76 | 76 | 77 | none |
+| SAT, false_optional_features | 1 | 1 | 3 | 20 | 38 | 38 | 450 | none |
+| SAT, atomic_sets | 2 | 6 | 22 | 730 | 930 | 1,500 | 46,000 | none |
+| SAT, configurations_number, commonality | limit (25%) | limit (78%) | limit (97%) | limit | limit | limit | limit | 30 |
+| BDD (pure Python), build model | 19 | 39 | 860 | limit (50%) | limit (85%) | limit (100%) | — | 1,000 |
+| BDD (dd with CUDD), build model | 19 | 27 | 140 | 110,000 | limit (27%) | limit (98%) | — | 1,000 |
+| BDD (flamapy-cudd), build model | 59 | 71 | 610 | 39,000 | 39,000 | limit (98%) | — | 1,000 |
+| BDD (dd with CUDD), configurations_number | 1 | 2 | 11 | 370 | 560 | — | — | |
+| BDD (dd with CUDD), sampling | 3 | 4 | 23 | 820 | 1,200 | — | — | |
+| SDD, build model | 4 | 9 | 91 | limit (37%) | limit (65%) | limit (100%) | — | 2,000 |
+| SDD, configurations_number | 2 | 5 | 66 | 7,700 | 7,700 | — | — | |
+| d-DNNF, configurations_number (compiles) | 22 | 22 | 27 | 35 | 210 | 6,100 | limit (27%) | none |
+| sharpSAT, configurations_number (approximate) | 20 | 55 | 580 | limit (50%) | limit (72%) | — | — | 2,000 |
+| Z3, build model | 20 | 24 | 38 | 76 | 450 | 450 | 1,200 | none |
+| Z3, satisfiable | 3 | 4 | 7 | 28 | 92 | 110 | 680 | none |
+| Z3, core / dead | 3 | 4 | 12 | 22 | 180 | 180 | 610 | none |
+| Z3, false_optional_features | 5 | 9 | 22 | 150 | 370 | 370 | 24,000 | none |
 
-Two values in a cell are the sparse and the dense model of that size: compiling a BDD or an SDD
-depends on the constraints far more than on the number of features, which is why the limits
-are conservative and the estimates are worst cases. The SoSyM benchmark, run on Linux and
-therefore with `dd`'s CUDD engine, confirms the BDD limit on real models (29 of 41 models
-between 501 and 1,000 features compiled within 300 s; 2 of 120 beyond).
+The operation rows only count the models whose backend model was built. A dash means that no model
+of that size was measured: the smaller ones already failed, so the larger ones were skipped, or none could be built. Pure-Python
+`dd` is what macOS, Windows and Pyodide get; `dd`'s Linux x86_64 wheels include CUDD. The planner
+uses the row of the engine that is installed. Listing every configuration depends on how many there
+are rather than on the size, so it is not in the table.
+
+Replaying those models through the planner, the time of its choices is 1.4% above the best
+possible one with the default plugins on Linux, and 1.7% with SDD, d-DNNF and sharpSAT added
+(measured on the models the costs come from).
 
 ## For plugin authors
 
@@ -216,21 +239,29 @@ MANIFEST = PluginManifest(
     extension='sdd',                         # the model extension the operations run on
     supported_level=LanguageLevel(MajorLevel.BOOLEAN, {MinorLevel.GROUP_CARDINALITY}),
     max_features=2000,                       # plugin-wide ceiling (compilation)
-    transformation_cost_curve=((50, 3), (100, 5), (200, 10), (500, 7500), (1000, 300000)),
+    calibration='2026-12-20',                # the run the costs come from
+    transformation_cost_curve=((50, 4), (100, 9), (200, 91), (2000, 300000)),
+    transformation_failure_curve=((200, 0.0), (500, 0.37), (1000, 0.65), (2000, 1.0)),
     operations={                             # keyed by the facade operation name
         'satisfiable': OperationCapability(cost=1),
-        'configurations_number': OperationCapability(cost_curve=((200, 1), (500, 66))),
-        'core_features': OperationCapability(cost_curve=((100, 1), (200, 5), (500, 41000))),
+        'configurations_number': OperationCapability(
+            cost_curve=((50, 2), (100, 5), (200, 66), (1000, 7700))),
+        'core_features': OperationCapability(
+            cost_curve=((50, 2), (100, 5), (200, 210), (1000, 300000)),
+            failure_curve=((200, 0.0), (1000, 0.1))),
     },
 )
 ```
 
 A cost curve is a tuple of `(features, milliseconds)` pairs: the cost applies up to that many
-features, and beyond the last pair it grows in proportion to the size. An operation without an
+features, and beyond the last pair it grows in proportion to the size. Count a run that did not
+finish as 300,000 ms, the limit of our calibration, and give the share of the models that did not in
+the optional failure curve: `(features, share)` pairs that only order the plugins whose estimates
+reach that limit. An operation without an
 entry gets the plugin's `default_cost` and `max_features`; a plugin without a manifest gets a
 default one (Boolean level, exact, default costs) that the planner ranks last. `exact=False`
-marks an approximate implementation (declare `exact = False` on the operation class too, so the
+marks an approximate implementation, which only runs when its backend is named (declare `exact = False` on the operation class too, so the
 result envelope reports it), and `available=False` with `unavailable_reason` a plugin whose
 native dependency is missing. Set `calibration` to the date or name of the run your costs come
-from (`calibration='2026-11-06'` in most in-tree plugins): a manifest without it is ranked after
+from (`calibration='2026-12-20'` in the in-tree plugins): a manifest without it is ranked after
 every calibrated one, so estimates that were never measured cannot win.

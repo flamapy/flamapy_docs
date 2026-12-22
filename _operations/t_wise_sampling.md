@@ -43,7 +43,7 @@ flamapy t_wise_sampling "path/to/feature/model" --t 2
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.t_wise_sampling(t=2)
+result = fm.t_wise_sampling(t=2).value
 print(result)
 ```
 
@@ -90,12 +90,12 @@ print(result)
 |------|------|----------|---------|
 | `t` | int | no | 2 |
 
-**Default backend**: sat (selectable via `backend=`)
+**Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_metamodel | yes | — |
+| pysat | yes | — |
 
 <!-- END GENERATED -->

@@ -38,7 +38,7 @@ A reproducible 20-feature model with up to 5 cross-tree constraints, generated f
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Static method: no input model is needed
 model = FLAMAFeatureModel.generate_random_feature_model(
-    num_features=20, max_constraints=5, seed=42)
+    num_features=20, max_constraints=5, seed=42).value
 print(model)
 ```
 
@@ -75,12 +75,12 @@ print(model)
 | `void` | bool | no | False |
 | `language_level` | str | no | 'boolean' |
 
-**Default backend**: none (runs on the feature model)
+**Backend**: none (runs on the feature model)
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| fm_metamodel | yes | — |
+| fm | yes | — |
 
 <!-- END GENERATED -->

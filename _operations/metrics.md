@@ -39,7 +39,7 @@ Obtaining the number of features and constraints in a software product line feat
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.metrics()
+result = fm.metrics().value
 print(result)
 ```
 
@@ -75,12 +75,12 @@ print(result)
 
 **Facade signature**: `metrics(self)`
 
-**Default backend**: none (runs on the feature model)
+**Backend**: none (runs on the feature model)
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| fm_metamodel | yes | — |
+| fm | yes | — |
 
 <!-- END GENERATED -->

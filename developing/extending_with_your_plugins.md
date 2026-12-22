@@ -68,8 +68,7 @@ ovm_metamodel/
 > under `flamapy.metamodels.*` that subclasses a core `VariabilityModel`, `Transformation`
 > or `Operation` is found automatically once the package is installed. The package registers
 > itself through a `flamapy.plugins` entry point, which the generated `setup.py` already
-> declares; plugins found only by scanning the namespace raise a `DeprecationWarning` in 2.9,
-> and that scan goes away in 3.0.
+> declares. Since 3.0 the entry point is required: the namespace is no longer scanned.
 
 ### 1. Implement the model
 

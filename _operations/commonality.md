@@ -44,7 +44,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Commonality
-commonality = fm.commonality(("path/to/configuration"))
+commonality = fm.commonality(("path/to/configuration")).value
 print(commonality)
 ```
 
@@ -54,7 +54,7 @@ from flamapy.core.discover import DiscoverMetamodels
 # Initiallize the dicover metamodel
 dm = DiscoverMetamodels()
 # Call the operation. Transformations will be automatically executed; 
-# The BDD plugin computes it too: BDDCommonality (fm.commonality(cfg, backend="bdd") in the
+# The BDD plugin computes it too: BDDCommonality (fm.commonality(cfg, backend="bdd").value in the
 # facade; BDDCommonalityFactor is its legacy name)
 result = dm.use_operation_from_file(operation_name="PySATCommonality",
                                   file="path/to/feature/model", 
@@ -97,13 +97,13 @@ print(result)
 |------|------|----------|---------|
 | `configuration_path` | str | yes | — |
 
-**Default backend**: sat (selectable via `backend=`)
+**Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_metamodel | yes | 30 |
-| bdd_metamodel | yes | 1000 |
+| pysat | yes | 30 |
+| bdd | yes | 1000 |
 
 <!-- END GENERATED -->

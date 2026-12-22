@@ -38,7 +38,7 @@ Evaluating if certain features are consistently present in all configurations of
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.homogeneity()
+result = fm.homogeneity().value
 print(result)
 ```
 
@@ -75,12 +75,12 @@ print(result)
 
 **Facade signature**: `homogeneity(self)`
 
-**Default backend**: bdd
+**Backend**: bdd
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| bdd_metamodel | yes | 1000 |
+| bdd | yes | 1000 |
 
 <!-- END GENERATED -->

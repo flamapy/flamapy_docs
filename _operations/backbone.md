@@ -45,7 +45,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Returns {'core': [...], 'dead': [...]}
-result = fm.backbone()
+result = fm.backbone().value
 print(result)
 ```
 
@@ -84,12 +84,12 @@ print(result)
 
 **Facade signature**: `backbone(self)`
 
-**Default backend**: sat
+**Backend**: sat
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_metamodel | yes | — |
+| pysat | yes | — |
 
 <!-- END GENERATED -->

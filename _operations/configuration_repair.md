@@ -44,7 +44,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Returns the decisions to retract as (feature, value) pairs
-result = fm.configuration_repair("path/to/configuration")
+result = fm.configuration_repair("path/to/configuration").value
 print(result)
 ```
 
@@ -96,12 +96,12 @@ print(result)
 |------|------|----------|---------|
 | `configuration_path` | str | yes | — |
 
-**Default backend**: pysat_diagnosis
+**Backend**: pysat_diagnosis
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_diagnosis_metamodel | yes | — |
+| pysat_diagnosis | yes | — |
 
 <!-- END GENERATED -->

@@ -40,7 +40,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model (must contain typed attributes)
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Replace "feature_name" with the actual attribute feature name
-result = fm.feature_bounds("feature_name")
+result = fm.feature_bounds("feature_name").value
 print(result)
 ```
 
@@ -75,12 +75,12 @@ print(result)
 |------|------|----------|---------|
 | `variable_name` | str | yes | — |
 
-**Default backend**: z3
+**Backend**: z3
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| z3_metamodel | yes | — |
+| z3 | yes | — |
 
 <!-- END GENERATED -->

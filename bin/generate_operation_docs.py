@@ -69,9 +69,12 @@ def render_block(name, descriptor, plugins):
                 f'| `{spec.name}` | {type_name} | '
                 f'{"yes" if spec.required else "no"} | {default} |')
         lines.append('')
-    backend = descriptor.default_backend or 'none (runs on the feature model)'
-    lines.append(f'**Default backend**: {backend}'
-                 + (' (selectable via `backend=`)' if descriptor.selectable_backend else ''))
+    if descriptor.selectable_backend:
+        lines.append('**Backend**: chosen by the [query planner](/tool/choosing_backend), '
+                     'or named with `backend=`')
+    else:
+        backend = descriptor.default_backend or 'none (runs on the feature model)'
+        lines.append(f'**Backend**: {backend}')
     lines.append('')
     if plugins:
         lines.append('**Implemented by**:')

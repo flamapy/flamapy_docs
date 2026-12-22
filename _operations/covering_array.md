@@ -44,7 +44,7 @@ from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
 # Pairwise covering array; the seed makes the result reproducible
-result = fm.covering_array(t=2, seed=42)
+result = fm.covering_array(t=2, seed=42).value
 print(result)
 ```
 
@@ -93,12 +93,12 @@ print(result)
 | `t` | int | no | 2 |
 | `seed` | int | no | None |
 
-**Default backend**: sat
+**Backend**: sat
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_metamodel | yes | — |
+| pysat | yes | — |
 
 <!-- END GENERATED -->

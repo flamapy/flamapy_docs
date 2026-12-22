@@ -39,7 +39,7 @@ Obtaining the minimum and maximum price bounds of all typed attributes in a conf
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model (must contain typed attributes)
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.all_feature_bounds()
+result = fm.all_feature_bounds().value
 print(result)
 ```
 
@@ -67,12 +67,12 @@ print(result)
 
 **Facade signature**: `all_feature_bounds(self)`
 
-**Default backend**: z3
+**Backend**: z3
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| z3_metamodel | yes | — |
+| z3 | yes | — |
 
 <!-- END GENERATED -->

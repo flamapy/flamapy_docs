@@ -43,7 +43,7 @@ flamapy estimated_number_of_configurations "path/to/feature/model"
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-operation = fm.estimated_number_of_configurations()
+operation = fm.estimated_number_of_configurations().value
 print(operation)
 ```
 
@@ -75,12 +75,12 @@ print(result)
 
 **Facade signature**: `estimated_number_of_configurations(self)`
 
-**Default backend**: none (runs on the feature model)
+**Backend**: none (runs on the feature model)
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| fm_metamodel | approximate | — |
+| fm | approximate | — |
 
 <!-- END GENERATED -->

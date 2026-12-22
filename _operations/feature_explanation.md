@@ -43,7 +43,7 @@ flamapy feature_explanation "path/to/feature/model" "path/to/configuration" "Fea
 from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
 # Load the feature model
 fm = FLAMAFeatureModel("path/to/feature/model")
-result = fm.feature_explanation("path/to/configuration", "FeatureName")
+result = fm.feature_explanation("path/to/configuration", "FeatureName").value
 print(result)
 ```
 
@@ -85,12 +85,12 @@ print(result)
 | `configuration_path` | str | yes | — |
 | `feature_name` | str | yes | — |
 
-**Default backend**: pysat_diagnosis
+**Backend**: pysat_diagnosis
 
 **Implemented by**:
 
 | plugin | exact | scale limit |
 |--------|-------|-------------|
-| pysat_diagnosis_metamodel | yes | — |
+| pysat_diagnosis | yes | — |
 
 <!-- END GENERATED -->

@@ -38,13 +38,15 @@ print(bdd_model)
 
 The size of a BDD, and the cost of building it, depend on the order of its variables.
 `FmToBDD` builds the BDD clause by clause over a feature-tree variable order. With `dd`
-built against CUDD it also reorders variables dynamically. A native builder (Logic2BDD on
-CUDD, by D. Fernández-Amorós, UNED) is in preparation and not part of 2.9. These options can
+built against CUDD it also reorders variables dynamically. The `fast` extra
+(`pip install "flamapy-bdd[fast]"`) installs flamapy-cudd, a native builder (Logic2BDD on CUDD, by
+D. Fernández-Amorós, UNED), which `FmToBDD` uses when it is installed: it reaches larger models,
+and is slower to start on small ones. These options can
 be passed to `FmToBDD(...)` or set with environment variables:
 
 | Option | Environment variable | Values (default first) |
 |--------|----------------------|------------------------|
-| `builder` | `FLAMAPY_BDD_BUILDER` | `python`; `native` and `auto` are experimental |
+| `builder` | `FLAMAPY_BDD_BUILDER` | `auto` (native if installed, else Python), `native`, `python` |
 | `var_order` | `FLAMAPY_BDD_VAR_ORDER` | `tree`, `force`, `model` |
 | `build` | `FLAMAPY_BDD_BUILD` | `incremental`, `monolithic` (Python builder) |
 | `clause_order` | `FLAMAPY_BDD_CLAUSE_ORDER` | `minspan`, `minmax`, `model` (Python builder) |
