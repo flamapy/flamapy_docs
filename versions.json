@@ -1,7 +1,7 @@
 {
   "stable": "2.9",
   "versions": [
-    { "version": "3.0", "ref": "docs-3.0" },
+    { "version": "3.0", "ref": "develop" },
     { "version": "2.9", "ref": "main" }
   ]
 }

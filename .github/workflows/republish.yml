@@ -1,10 +1,10 @@
-# Only main may deploy to GitHub Pages, so a push to the branch of another version (docs-3.0...)
+# Only main may deploy to GitHub Pages, so a push to develop, which holds the version in development,
 # starts main's deploy workflow, which builds every version.
 name: Republish the site
 
 on:
   push:
-    branches: ["docs-**"]
+    branches: ["develop"]
 
 permissions:
   actions: write

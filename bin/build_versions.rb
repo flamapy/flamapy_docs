@@ -3,7 +3,7 @@
 
 # Builds every version of the documentation listed in versions.json into one site:
 #
-#   /3.0/, /2.9/ ...   one copy of the site per version, built from its branch
+#   /3.0/, /2.9/ ...   one copy of the site per version, built from its branch or tag
 #   /tool/cmd/ ...     the addresses without a version redirect to the stable version
 #
 # Usage: bundle exec ruby bin/build_versions.rb [--out DIR] [--ref VERSION=REF] [--head-for BRANCH]
@@ -14,9 +14,9 @@
 #                      not in versions.json stands for the stable one (for the CI)
 #
 # versions.json lists the versions from newest to oldest: the ones before `stable` are in
-# development, the ones after it are old. The pages come from each branch; the files in SHARED
-# always come from this checkout, so the selector works the same in every version and old branches
-# need no maintenance. Only committed changes of a branch are built.
+# development, the ones after it are old. The pages come from each branch or tag; the files in SHARED
+# always come from this checkout, so the selector works the same in every version and old versions
+# need no maintenance. Only committed changes are built.
 require 'fileutils'
 require 'json'
 require 'open3'
@@ -37,13 +37,13 @@ def git(*args)
   status.success? ? out.strip : nil
 end
 
-# A local branch if there is one, else the one on origin (a CI checkout has only its own branch).
+# A local branch or tag if there is one, else the branch on origin (a CI checkout has only its own).
 def resolve(ref)
   [ref, "origin/#{ref}"].each do |name|
     commit = git('rev-parse', '--verify', '--quiet', "#{name}^{commit}")
     return commit if commit
   end
-  abort "build_versions: no branch or commit '#{ref}' here or on origin"
+  abort "build_versions: no branch, tag or commit '#{ref}' here or on origin"
 end
 
 def redirect_page(target)

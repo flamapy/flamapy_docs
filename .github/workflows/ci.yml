@@ -3,12 +3,10 @@ on:
     branches:
       - main
       - develop
-      - "docs-**"
   pull_request:
     branches:
       - main
       - develop
-      - "docs-**"
 
 name: CI
 
