@@ -23,7 +23,7 @@ set of operations over that logic paradigm that retrieves useful
 information for the software engineer. In the past, some of the {% include flamapy.html %} authors 
 also developed the fama tool suite, which faced several evolution problems, being some of them related to its monolitic architecture. 
 
-![Figure 1](../assets/images/old_aafm.png)
+![Figure 1](/assets/images/old_aafm.png)
 
 When faced with the challenge of building a new tool, we were
 inspired by the MDE community. For each variability model over
@@ -34,7 +34,7 @@ and different model-to-model (M2M) transformations to translate
 the models between them and extract the metrics in the most appropriate logic paradigm. Figure 2 shows the basic concepts of this
 process.
 
-![Figure 2](../assets/images/new_aafm.png)
+![Figure 2](/assets/images/new_aafm.png)
 
 A common scenario for AAFM is that we start by executing a
 T2M transformation to read a UVL file. We can then perform basic

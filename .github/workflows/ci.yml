@@ -3,10 +3,12 @@ on:
     branches:
       - main
       - develop
+      - "docs-**"
   pull_request:
     branches:
       - main
       - develop
+      - "docs-**"
 
 name: CI
 
@@ -16,16 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the other versions are built from their branches
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"  # as in deploy.yml
           bundler-cache: true
           cache-version: 0
-      - name: Build with Jekyll
-        # The same build as deploy.yml, from the repository's Gemfile.lock.
-        run: bundle exec jekyll build
+      - name: Build every version (versions.json)
+        # The same build as deploy.yml, with this commit as the version of its branch.
+        run: bundle exec ruby bin/build_versions.rb --head-for "$BRANCH"
         env:
-          JEKYLL_ENV: production
+          BRANCH: ${{ github.base_ref || github.ref_name }}
       - name: Check internal links with html-proofer
         run: bundle exec htmlproofer _site --disable-external --ignore-missing-alt
