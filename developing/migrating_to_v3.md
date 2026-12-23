@@ -27,6 +27,14 @@ result = fm.satisfiable()
 result = fm.satisfiable().value
 ```
 
+Look for these two in your code:
+
+- **An operation used as a condition**, such as `if fm.satisfiable():` or `if not fm.dead_features():`,
+  raises a `TypeError` that asks for `.value`. An envelope is neither true nor false, so it cannot be
+  taken for the answer.
+- **An operation compared with a value**, such as `fm.satisfiable() == True`, gives **no error and is
+  always `False`**. Compare the `.value`.
+
 The CLI prints the value, and the provenance with `-v`.
 
 ### Operation errors raise instead of returning None
