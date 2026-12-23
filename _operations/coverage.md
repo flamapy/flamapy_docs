@@ -74,7 +74,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `coverage(self, configurations: Any, t: int = 2)`
+**Facade signature**: `coverage(self, configurations: Any, t: int = 2, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Inputs**:
 

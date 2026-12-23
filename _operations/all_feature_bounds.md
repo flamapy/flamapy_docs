@@ -65,7 +65,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `all_feature_bounds(self)`
+**Facade signature**: `all_feature_bounds(self, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Backend**: z3
 

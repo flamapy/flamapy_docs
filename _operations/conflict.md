@@ -88,7 +88,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `conflict(self, configuration_path: str, test_case_path: str = None, max_conflicts: int = None)`
+**Facade signature**: `conflict(self, configuration_path: str, test_case_path: str = None, max_conflicts: int = None, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Inputs**:
 

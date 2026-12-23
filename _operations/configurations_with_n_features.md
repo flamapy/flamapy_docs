@@ -67,7 +67,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `configurations_with_n_features(self, n: int)`
+**Facade signature**: `configurations_with_n_features(self, n: int, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Inputs**:
 

@@ -76,7 +76,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `average_branching_factor(self)`
+**Facade signature**: `average_branching_factor(self, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Backend**: none (runs on the feature model)
 

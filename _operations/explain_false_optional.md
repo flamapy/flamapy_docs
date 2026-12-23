@@ -72,7 +72,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `explain_false_optional(self, feature_name: str)`
+**Facade signature**: `explain_false_optional(self, feature_name: str, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Inputs**:
 

@@ -75,7 +75,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `leaf_features(self)`
+**Facade signature**: `leaf_features(self, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Backend**: none (runs on the feature model)
 

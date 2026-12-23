@@ -67,7 +67,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `feature_bounds(self, variable_name: str)`
+**Facade signature**: `feature_bounds(self, variable_name: str, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Inputs**:
 

@@ -74,7 +74,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `max_depth(self)`
+**Facade signature**: `max_depth(self, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Backend**: none (runs on the feature model)
 

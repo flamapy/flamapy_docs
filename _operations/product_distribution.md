@@ -78,7 +78,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `product_distribution(self)`
+**Facade signature**: `product_distribution(self, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Backend**: bdd
 

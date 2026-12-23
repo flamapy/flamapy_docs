@@ -90,7 +90,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `satisfiable_configuration(self, configuration_path: str, full_configuration: bool = False, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None)`
+**Facade signature**: `satisfiable_configuration(self, configuration_path: str, full_configuration: bool = False, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Inputs**:
 

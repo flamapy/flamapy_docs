@@ -82,7 +82,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `false_optional_features(self, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None)`
+**Facade signature**: `false_optional_features(self, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 

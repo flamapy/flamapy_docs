@@ -73,7 +73,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `estimated_number_of_configurations(self)`
+**Facade signature**: `estimated_number_of_configurations(self, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Backend**: none (runs on the feature model)
 

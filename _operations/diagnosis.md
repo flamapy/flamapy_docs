@@ -83,7 +83,7 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `diagnosis(self, configuration_path: str, test_case_path: str = None, max_diagnoses: int = None)`
+**Facade signature**: `diagnosis(self, configuration_path: str, test_case_path: str = None, max_diagnoses: int = None, *, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
 
 **Inputs**:
 
