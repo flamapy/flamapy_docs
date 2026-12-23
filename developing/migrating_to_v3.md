@@ -129,6 +129,13 @@ In 2.9, `satisfiable_configuration` answered `False` and sampling ignored the fe
 the feature cannot take (`maybe` for a Boolean feature) and two different values for the same
 feature are errors too.
 
+### Large `[min..max]` groups no longer enumerate the selections
+
+Groups with tens of children, which did not finish in 2.9, are now encoded in milliseconds by every
+backend. The results are the same, but the clauses of a `[min..max]` group are not: there are fewer, and
+a group that needs more than 1,000 of them gets auxiliary variables. Pass `cnf_method='distributive'` to
+get a CNF without them. See [CNF encodings]({{ site.baseurl }}/framework/cnf_encodings).
+
 ### BDD sampling returns Configuration objects
 
 `sampling` returned dictionaries with the BDD backend, the one it uses by default, and `Configuration`

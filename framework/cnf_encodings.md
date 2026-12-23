@@ -45,6 +45,20 @@ while the Tseytin encoding of the same constraint stays in the low tens.
 > than the expansion, encodes 2.5 times faster and answers every operation identically. The two models
 > whose expansion never finished now encode in under a second.
 
+## Large groups
+
+The `[min..max]` groups of the feature tree have the same problem: written over the features alone, their
+bounds need a combinatorial number of clauses (a `[2..4]` group of 40 children needs more than 658,000).
+Since 3.0:
+
+- Every group is written with the fewest clauses that state its bounds.
+- With `auto` and `tseytin`, a bound that would still need more than 1,000 clauses is stated on a **counter**
+  of the selected children, with auxiliary variables: 796 clauses for that group.
+- `distributive` never adds variables, so it writes all the clauses, however many they are.
+
+The other backends do not enumerate the selections either: Z3 uses its own `AtLeast` and `AtMost`, and the
+BDD plugin builds the BDD of a large group by counting its children.
+
 ## Semantics: model-count preserving
 
 The encoding uses **full biconditional gates** (`gate ⇔ subformula`). As a consequence every model of the
@@ -110,8 +124,8 @@ Z3 translation.
 ## When to use which
 
 - Keep the **default `auto`**: it is the distributive encoding wherever that is small, and only the
-  constraints that would explode (long `XOR`/`⇔` chains, deeply nested disjunctions of conjunctions) get
-  auxiliary variables.
+  constraints that would explode (long `XOR`/`⇔` chains, deeply nested disjunctions of conjunctions) and
+  the large `[min..max]` groups get auxiliary variables.
 - Force **`distributive`** when you need a CNF over the feature variables only (for example to convert it
   back with `PysatToFM`, which refuses auxiliary variables, or to feed a tool that does not project them
   out; `DimacsWriter` counts them in the header and names only the features); the SAT translation of some
