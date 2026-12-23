@@ -70,6 +70,29 @@ To install the `bdd_metamodel` plugin, follow these steps:
      finished after a minute. On small models it is slightly slower to start. See
      [Building large BDDs](/framework/transformations/fm_to_bdd#building-large-bdds).
 
+### Several operations on the same BDD
+
+Visiting a BDD node by node through `dd` is slow in Python. In 3.0.0.dev1 and later, `BDDModel`
+reads the BDD once into lists of integers and keeps them, and these operations share them: core
+and dead features, backbone, feature inclusion probability, variant and pure optional features,
+homogeneity and variability. So run them on the same `BDDModel` (or the same
+[`FLAMAFeatureModel`](/tool/python_facade#running-several-operations-on-one-model)): on a BDD of
+92,000 nodes, the first one takes about 0.2 seconds and the following ones about 0.02. The copy
+takes about 90 bytes per node.
+
+With a partial configuration, the BDD is restricted and read each time.
+
+Your own operations can use the copy too:
+
+```python
+compact = bdd_model.compact()
+can_be_selected, can_be_deselected = compact.possible_values()  # one value per variable
+total, selected = compact.count_models()  # configurations, and how many select each variable
+```
+
+The variables are in the order of `bdd_model.vars_order`. Do not modify the copy: it is read again
+by itself when `root` or `vars_order` change.
+
 ### Links
 
 - **PyPI**: [bdd_metamodel on PyPI](https://pypi.org/project/flamapy-bdd/)
