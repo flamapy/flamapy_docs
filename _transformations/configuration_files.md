@@ -110,6 +110,6 @@ These operations have it:
 | Plugin | Operations |
 |--------|------------|
 | bdd | `BDDBackbone`, `BDDConfigurations`, `BDDConfigurationsNumber`, `BDDCoreFeatures`, `BDDDeadFeatures`, `BDDFeatureInclusionProbability`, `BDDPureOptionalFeatures`, `BDDSampling`, `BDDUniqueFeatures`, `BDDVariantFeatures` |
-| pysat | `PySATMinimumConfiguration`, `PySATSampling` |
+| pysat | `PySATConfigurations`, `PySATConfigurationsNumber`, `PySATMinimumConfiguration`, `PySATSampling` |
 | sharpsat | `SharpSATSampling` |
 | z3 | `Z3Configurations`, `Z3ConfigurationsNumber` |

@@ -14,8 +14,8 @@ type: model_to_text
 Writes a feature model in the XML format of [FeatureIDE](https://featureide.github.io), which the
 [FeatureIDE reader](/framework/transformations/featureide_reader) reads.
 
-**Call the writer directly.** A path that ends in `.xml` in `use_transformation_m2t` writes the FaMa XML format, not
-this one.
+**The file extension for this file is .fide**, the same as for the reader. FeatureIDE itself uses `.xml`, which in {% include flamapy.html %} is
+the format of FaMa: to write a file with that name, call the writer directly.
 
 FeatureIDE has no groups `[0..1]` nor other cardinalities, such as `[2..3]`, and a feature has a single group. A
 model that needs them is rejected. With `apply_refactorings=True` the writer changes a copy of the model
@@ -34,5 +34,9 @@ from flamapy.metamodels.fm_metamodel.transformations import FeatureIDEWriter
 
 dm = DiscoverMetamodels()
 feature_model = dm.use_transformation_t2m("path/to/feature/model", "fm")
+# The transformation is identified by the file extension
+dm.use_transformation_m2t(feature_model, "path/to/output.fide")
+
+# Or call the writer directly, to use its options or another file name
 FeatureIDEWriter("path/to/output.xml", feature_model, apply_refactorings=True).transform()
 ```
