@@ -48,6 +48,30 @@ result = fm.sampling(size=10).value
 print(result)
 ```
 
+#### Save a sample and read it again
+A CSV file holds many configurations: the first row has the names of the features and each of the others is
+a configuration.
+```python
+from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
+from flamapy.metamodels.configuration_sample_metamodel.models import ConfigurationSample
+from flamapy.metamodels.configuration_sample_metamodel.transformations import (
+    ConfigurationSampleCSVReader,
+    ConfigurationSampleCSVWriter,
+)
+
+fm = FLAMAFeatureModel("path/to/feature/model")
+sample = ConfigurationSample(fm.sampling(size=10).value)
+features = [feature.name for feature in fm.fm_model.get_features()]
+ConfigurationSampleCSVWriter("sample.csv", sample, elements=features, complete=True).transform()
+
+read = ConfigurationSampleCSVReader("sample.csv").transform()
+print(len(read), read[0])
+print(fm.coverage(read, t=2).value)
+```
+`elements` sets the columns; by default they are the features that appear in the configurations. A feature
+that a configuration does not have is undecided and its cell is empty. With `complete=True`, for complete
+products, the cell is `False`.
+
 ### Python flamapy framework usage
 ```python
 from flamapy.core.discover import DiscoverMetamodels
