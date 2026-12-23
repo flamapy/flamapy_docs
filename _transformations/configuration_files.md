@@ -136,6 +136,7 @@ These classes have it:
 | Plugin | Operations |
 |--------|------------|
 | bdd | `BDDBackbone`, `BDDConfigurations`, `BDDConfigurationsNumber`, `BDDCoreFeatures`, `BDDDeadFeatures`, `BDDFeatureInclusionProbability`, `BDDPureOptionalFeatures`, `BDDSampling`, `BDDUniqueFeatures`, `BDDVariantFeatures` |
+| dnnf | `DDNNFConfigurationsNumber` |
 | pysat | `PySATConfigurations`, `PySATConfigurationsNumber`, `PySATMinimumConfiguration`, `PySATSampling` |
 | sdd | `SDDConfigurationsNumber` |
 | sharpsat | `SharpSATConfigurationsNumber`, `SharpSATSampling` |
