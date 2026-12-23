@@ -61,6 +61,14 @@ To install the `bdd_metamodel` plugin, follow these steps:
      ```bash
      pip install flamapy-bdd
      ```
+   - For models with more than a few hundred features, we recommend the `fast` extra:
+     ```bash
+     pip install "flamapy-bdd[fast]"
+     ```
+     It installs flamapy-cudd, a native builder that `FmToBDD` then uses by default. In our tests
+     it built the BDD of a 439-feature model in 0.2 seconds, while the pure Python builder had not
+     finished after a minute. On small models it is slightly slower to start. See
+     [Building large BDDs](/framework/transformations/fm_to_bdd#building-large-bdds).
 
 ### Links
 

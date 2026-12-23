@@ -35,6 +35,16 @@ This installs the framework with the feature-model, SAT, BDD and Z3 plugins. The
 are extras: `pip install "flamapy[sharpsat]"`, `"flamapy[sdd]"`, `"flamapy[dnnf]"`, or
 `"flamapy[all-solvers]"` for the three.
 
+{: .important }
+> If you count, list or sample configurations on models with more than a few hundred features,
+> install the native BDD builder too:
+> ```
+> pip install "flamapy-bdd[fast]"
+> ```
+> {% include flamapy.html %} then uses it by default. In our tests it built the BDD of a
+> 439-feature model in 0.2 seconds, while the pure Python builder had not finished after a minute.
+> It comes prebuilt for Linux, macOS and Windows, so you don't need a compiler.
+
 ## <i class="fa-solid fa-toolbox"></i> Basic operations
 
 To test some basic operations, you need UVL models. Several are available at [UVLHub](https://www.uvlhub.io). If you prefer, you can download a test one:
