@@ -129,6 +129,22 @@ In 2.9, `satisfiable_configuration` answered `False` and sampling ignored the fe
 the feature cannot take (`maybe` for a Boolean feature) and two different values for the same
 feature are errors too.
 
+### BDD sampling returns Configuration objects
+
+`sampling` returned dictionaries with the BDD backend, the one it uses by default, and `Configuration`
+objects with the others. It now always returns `Configuration` objects. The dictionary, with every feature
+of the model as `True` or `False`, is in `elements`:
+
+```python
+# 2.x
+for name, selected in configuration.items(): ...
+# 3.0
+for name, selected in configuration.elements.items(): ...
+```
+
+In the REST API, each configuration of a sample now has the same fields as in the other operations, with
+the features in `elements`.
+
 ### An XOR is not an excludes constraint
 
 `A XOR B` needs exactly one of the two features, and an excludes also accepts neither. It is now a complex constraint:
