@@ -129,6 +129,12 @@ In 2.9, `satisfiable_configuration` answered `False` and sampling ignored the fe
 the feature cannot take (`maybe` for a Boolean feature) and two different values for the same
 feature are errors too.
 
+### An XOR is not an excludes constraint
+
+`A XOR B` needs exactly one of the two features, and an excludes also accepts neither. It is now a complex constraint:
+`is_excludes_constraint()` is false for it, `get_excludes_constraints()` and `get_simple_constraints()` leave
+it out, and `get_complex_constraints()` has it.
+
 ### Errors are FlamaExceptions
 
 - A missing file raises `InputFileNotFound`. It is also a `FileNotFoundError`, so code that catches

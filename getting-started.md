@@ -74,6 +74,8 @@ To verify if a specific configuration is valid, run:
 flamapy satisfiable_configuration ./valid_model.uvl ./valid_configuration.csvconf
 ```
 
+The formats for configurations are in [Configuration files](/framework/transformations/configuration_files).
+
 ### Choose the solver, or let flamapy choose
 
 Each operation runs on a default analysis plugin (SAT for `satisfiable` and

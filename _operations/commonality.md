@@ -30,6 +30,8 @@ Useful for identifying the most important features that are common across all co
 
 **Example**: If a feature appears in 80 out of 100 possible product configurations, its commonality is 0.8.
 
+The formats of the file are in [Configuration files](/framework/transformations/configuration_files).
+
 ---
 ## Code Examples
 

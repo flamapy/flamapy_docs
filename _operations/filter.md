@@ -30,6 +30,8 @@ Useful for customizing and generating specific product configurations.
 **Example**: 
 Filtering configurations to include only those that support a high-resolution screen and GPS.
 
+The formats of the file are in [Configuration files](/framework/transformations/configuration_files).
+
 ---
 ## Code Examples
 

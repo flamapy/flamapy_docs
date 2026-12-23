@@ -43,6 +43,8 @@ sample = fm.sampling(size=20).value
 result = fm.sample_reduction(sample, t=2).value
 print(result)
 ```
+The configurations can also come from a CSV file: see
+[Configuration files](/framework/transformations/configuration_files#many-configurations).
 
 ### Python flamapy framework **ADVANCED** usage
 ```python

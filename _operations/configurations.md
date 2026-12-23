@@ -69,6 +69,9 @@ It uses the SAT plugin. With `backend="bdd"` or `backend="z3"` it computes all t
 it gives the first one. The configurations found are not a random sample: use
 [sampling](/framework/operations/sampling) for that.
 
+To get only the configurations with some features, see
+[partial configurations](/framework/transformations/configuration_files#partial-configurations).
+
 ### Python flamapy framework usage
 ```python
 from flamapy.core.discover import DiscoverMetamodels

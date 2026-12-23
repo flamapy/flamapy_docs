@@ -70,7 +70,10 @@ print(fm.coverage(read, t=2).value)
 ```
 `elements` sets the columns; by default they are the features that appear in the configurations. A feature
 that a configuration does not have is undecided and its cell is empty. With `complete=True`, for complete
-products, the cell is `False`.
+products, the cell is `False`. See [Configuration files](/framework/transformations/configuration_files) for the format.
+
+To sample only the products with some features, see
+[partial configurations](/framework/transformations/configuration_files#partial-configurations).
 
 ### Python flamapy framework usage
 ```python

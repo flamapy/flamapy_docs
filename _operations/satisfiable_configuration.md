@@ -30,6 +30,8 @@ Useful for validating partial configurations and ensuring they can be completed 
 **Example**: 
 Verifying if a partial configuration with a selected set of features can lead to a valid product without any constraint violations.
 
+The formats of the file are in [Configuration files](/framework/transformations/configuration_files).
+
 ---
 ## Code Examples
 
