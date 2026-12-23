@@ -113,8 +113,8 @@ curl -X POST http://localhost:8000/api/v1/operations/configurations_number \
   -F "model=@model.uvl" -F "partial_configuration=@partial.csvconf"
 ```
 
-The query planner chooses among the backends that take a partial configuration. If you name one that does not,
-such as `sdd`, the call raises `NoCompatibleBackendError`.
+The query planner chooses among the backends that take a partial configuration. If you name one that does not, the
+call raises `NoCompatibleBackendError`.
 
 In the framework API, use `set_partial_configuration()` of the operation:
 
@@ -137,5 +137,6 @@ These classes have it:
 |--------|------------|
 | bdd | `BDDBackbone`, `BDDConfigurations`, `BDDConfigurationsNumber`, `BDDCoreFeatures`, `BDDDeadFeatures`, `BDDFeatureInclusionProbability`, `BDDPureOptionalFeatures`, `BDDSampling`, `BDDUniqueFeatures`, `BDDVariantFeatures` |
 | pysat | `PySATConfigurations`, `PySATConfigurationsNumber`, `PySATMinimumConfiguration`, `PySATSampling` |
-| sharpsat | `SharpSATSampling` |
+| sdd | `SDDConfigurationsNumber` |
+| sharpsat | `SharpSATConfigurationsNumber`, `SharpSATSampling` |
 | z3 | `Z3Configurations`, `Z3ConfigurationsNumber` |
