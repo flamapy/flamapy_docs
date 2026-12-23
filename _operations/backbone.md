@@ -22,6 +22,8 @@ rest: true
 
 # Backbone
 
+{% include z3_typed_backbone_issue.md %}
+
 **Description**:
 Returns the backbone of the feature model: the set of features that must always be selected (core features) and those that must never be selected (dead features) across all valid configurations, grouped under `core` and `dead` keys.
 

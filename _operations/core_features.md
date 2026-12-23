@@ -22,6 +22,8 @@ rest: true
 
 # Core Features
 
+{% include z3_typed_backbone_issue.md %}
+
 **Description**: 
 Identifies features that are present in all valid configurations of the feature model. These are mandatory features that cannot be excluded.
 
