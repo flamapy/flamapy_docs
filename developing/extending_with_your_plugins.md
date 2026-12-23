@@ -33,16 +33,10 @@ pip install flamapy
 {: .highlight }
 Let's take as an example that we want to develop a plugin for OVM (Orthogonal Variability Model)
 
-The plugin skeleton lives in the [flamapy repository](https://github.com/flamapy/flamapy), so we
-clone it and create a directory for the metamodel there:
+Create an empty directory for the metamodel and generate the new plugin in it with the `flamapy` CLI:
 
 ```
-git clone https://github.com/flamapy/flamapy.git && cd flamapy && mkdir ./ovm_metamodel
-```
-
-We use the `flamapy` CLI, from that directory, to generate the new plugin:
-
-```
+mkdir ./ovm_metamodel
 flamapy generate_plugin ovm ovm ./ovm_metamodel
 ```
 
@@ -60,7 +54,7 @@ ovm_metamodel/
     │   └── model2model.py           # convert from/to another metamodel
     └── operations/
         ├── valid.py                 # an example analysis operation
-        └── products.py
+        └── configurations.py
 ```
 
 {: .highlight }
