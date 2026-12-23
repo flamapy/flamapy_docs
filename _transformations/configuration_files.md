@@ -89,8 +89,34 @@ this format.
 
 ## Partial configurations
 
-Some operations of the framework can start from the features that you have already decided, with
-`set_partial_configuration()`. For example, a sample of the products with `Cheese`:
+A partial configuration has only the features that you have already decided. With it,
+[configurations](/framework/operations/configurations),
+[number of configurations](/framework/operations/number_of_configurations) and
+[sampling](/framework/operations/sampling) use only the products that include it. For example, those with
+`Cheese`:
+
+```python
+from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
+
+fm = FLAMAFeatureModel("path/to/feature/model")
+partial = {"Cheese": True}  # or a Configuration, or the path of a file
+print(fm.configurations_number(partial_configuration_path=partial).value)
+print(fm.sampling(10, partial_configuration_path=partial).value)
+```
+
+`iter_configurations()` takes it too. In the CLI and the REST API it is a file:
+
+```bash
+flamapy configurations_number model.uvl --partial_configuration_path partial.csvconf
+
+curl -X POST http://localhost:8000/api/v1/operations/configurations_number \
+  -F "model=@model.uvl" -F "partial_configuration=@partial.csvconf"
+```
+
+The query planner chooses among the backends that take a partial configuration. If you name one that does not,
+such as `sdd`, the call raises `NoCompatibleBackendError`.
+
+In the framework API, use `set_partial_configuration()` of the operation:
 
 ```python
 from flamapy.core.discover import DiscoverMetamodels
@@ -105,7 +131,7 @@ operation.set_partial_configuration(Configuration({"Cheese": True}))
 print(operation.execute(bdd_model).get_result())
 ```
 
-These operations have it:
+These classes have it:
 
 | Plugin | Operations |
 |--------|------------|

@@ -37,7 +37,7 @@ Also a working version is available on onRender [HERE](https://flamapy-rest.onre
 Every operation of the [Python facade](/tool/python_facade) is a `POST` endpoint under
 `/api/v1/operations/<operation>`, with the same parameters as the Python method sent as
 multipart form fields: the model as the `model` file, files for the parameters that take a
-path (`configuration`, `test_case`), JSON text for the structured ones (`objectives`,
+path (`configuration`, `test_case`, `partial_configuration`), JSON text for the structured ones (`objectives`,
 `configurations`), plain values for the rest. The one exception is the feature name, which is sent
 as the `feature` field. The operations that return a feature model
 (`generate_random_feature_model`, which needs no upload, and `generate_random_attribute`)

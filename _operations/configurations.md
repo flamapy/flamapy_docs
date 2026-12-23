@@ -123,7 +123,13 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `configurations(self, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
+**Facade signature**: `configurations(self, backend: Optional[str] = None, *, partial_configuration_path: str = None, allow_partial_model: Optional[bool] = None, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
+
+**Inputs**:
+
+| name | type | required | default |
+|------|------|----------|---------|
+| `partial_configuration_path` | str | no | None |
 
 **Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 

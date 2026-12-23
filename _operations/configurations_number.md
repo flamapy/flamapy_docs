@@ -49,6 +49,8 @@ fm = FLAMAFeatureModel("path/to/feature/model")
 configurations = fm.configurations_number().value 
 print(configurations)
 ```
+To count only the configurations with some features, see
+[partial configurations](/framework/transformations/configuration_files#partial-configurations).
 
 ### Python flamapy framework usage
 ```python
@@ -102,7 +104,13 @@ print(result)
 
 <!-- BEGIN GENERATED: operation reference (bin/generate_operation_docs.py) -->
 
-**Facade signature**: `configurations_number(self, backend: Optional[str] = None, *, allow_partial_model: Optional[bool] = None, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
+**Facade signature**: `configurations_number(self, backend: Optional[str] = None, *, partial_configuration_path: str = None, allow_partial_model: Optional[bool] = None, timeout: Optional[float] = None, memory_limit_mb: Optional[float] = None)`
+
+**Inputs**:
+
+| name | type | required | default |
+|------|------|----------|---------|
+| `partial_configuration_path` | str | no | None |
 
 **Backend**: chosen by the [query planner](/tool/choosing_backend), or named with `backend=`
 
