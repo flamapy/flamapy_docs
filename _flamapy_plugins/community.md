@@ -80,7 +80,7 @@ print(operation.get_result())
 ## d-DNNF metamodel plugin
 
 The `dnnf_metamodel` plugin (`flamapy-dnnf`) provides **exact** analysis via **d-DNNF knowledge
-compilation** using the [d4](https://github.com/crillab/d4) compiler. d-DNNF (deterministic
+compilation** using the [d4](https://github.com/practical-kc/d4v2) compiler. d-DNNF (deterministic
 Decomposable Negation Normal Form) is a highly succinct compilation target that supports exact,
 polytime model counting and scales to large industrial models where OBDD compilation explodes.
 
@@ -99,23 +99,49 @@ models, and `flamapy-dnnf` gives an **exact** count at scale.
 
 {: .important }
 > `pip install flamapy-dnnf` is **not enough on its own**: the plugin calls the
-> [d4](https://github.com/crillab/d4) knowledge compiler, a native C++ binary that has **no PyPI
-> package** and must be installed separately.
+> [d4](https://github.com/practical-kc/d4v2) knowledge compiler, a native program that has **no
+> PyPI package** and must be installed separately.
 
-1. Build d4 from source by following the instructions in its repository,
-   <https://github.com/crillab/d4>.
-2. Make the binary available to flamapy in one of two ways:
-   - put it on your `PATH` under the name `d4`, or
-   - point the `FLAMAPY_D4_PATH` environment variable at the binary:
-     ```bash
-     export FLAMAPY_D4_PATH=/path/to/d4
-     ```
-3. Check that it is found, e.g. with `which d4` (or `ls "$FLAMAPY_D4_PATH"`).
+1. Download the zip for your system from the
+   [releases of d4 v2](https://github.com/practical-kc/d4v2/releases): `linux`, `darwin` (macOS)
+   or `windows`, for `x86_64` processors, or `aarch64` for ARM ones such as Apple silicon (not on
+   Windows). There is nothing to compile.
+2. Extract it and keep its folders together: the program is `bin/d4`, and on Linux and macOS it
+   needs the libraries in `lib`. The plugin tells the system where they are.
+3. Point the `FLAMAPY_D4_PATH` environment variable at the program, or put its `bin` folder on
+   your `PATH`:
+   ```bash
+   export FLAMAPY_D4_PATH=/path/to/d4/bin/d4
+   ```
+   In the Windows PowerShell:
+   ```powershell
+   $env:FLAMAPY_D4_PATH = "C:\path\to\d4\bin\d4.exe"
+   ```
+4. macOS may block programs downloaded with a browser. This allows it:
+   ```bash
+   xattr -dr com.apple.quarantine /path/to/d4
+   ```
+5. Check that flamapy finds it:
+   ```bash
+   python -c "from flamapy.metamodels.dnnf_metamodel.models import locate_d4; print(locate_d4())"
+   ```
 
-If d4 cannot be found, every d-DNNF operation fails with
-`The d4 compiler was not found (or is not executable). Install d4 (https://github.com/crillab/d4) and expose it as "d4"
-on PATH or via the FLAMAPY_D4_PATH environment variable.` (the Python facade raises it as a
-`FlamaException`; the query planner skips the plugin).
+Set the variable before starting Python: the query planner checks once whether d4 is available.
+
+If d4 cannot be found, every d-DNNF operation fails with `The d4 compiler was not found (or is not
+executable)` (the Python facade raises it as a `FlamaException`; the query planner skips the
+plugin). If d4 itself fails, the error shows its message.
+
+{: .note }
+> On Windows, the plugin turns off the partitioning step of d4, which makes version 2.3.2 stop
+> halfway there. The answers are the same, but some models take much longer: in our tests, most of
+> those of 600 to 1,500 features.
+
+{: .note }
+> The [original d4](https://github.com/crillab/d4) also works, and the plugin recognises which one
+> is installed. It has to be compiled, and it includes PaToH, a library that is free only for
+> non-commercial research use. The times the query planner uses for this plugin were measured with
+> the original d4.
 
 ### Operations
 
