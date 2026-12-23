@@ -49,6 +49,26 @@ configurations = fm.configurations().value
 print(configurations)
 ```
 
+#### One configuration at a time
+A model can have too many configurations to list them all. With `timeout=`, `configurations()` raises an
+error and returns nothing if it does not finish. `iter_configurations()` gives each configuration as soon
+as the solver finds it, so you can stop when you want and keep what you have:
+```python
+import time
+from flamapy.interfaces.python.flamapy_feature_model import FLAMAFeatureModel
+
+fm = FLAMAFeatureModel("path/to/feature/model")
+found = []
+end = time.monotonic() + 10
+for configuration in fm.iter_configurations():
+    found.append(configuration)
+    if time.monotonic() > end:  # after 10 seconds
+        break
+```
+It uses the SAT plugin. With `backend="bdd"` or `backend="z3"` it computes all the configurations before
+it gives the first one. The configurations found are not a random sample: use
+[sampling](/framework/operations/sampling) for that.
+
 ### Python flamapy framework usage
 ```python
 from flamapy.core.discover import DiscoverMetamodels
