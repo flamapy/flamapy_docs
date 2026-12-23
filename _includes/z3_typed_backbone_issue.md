@@ -4,9 +4,8 @@
 > are core or dead may be missing from the result. Boolean models and the other backends are not
 > affected by this problem.
 >
-> It is fixed in **3.0.0.dev1**. If you analyze typed models with Z3, move to that version as soon
-> as it is published on [PyPI](https://pypi.org/project/flamapy/#history) (3.0.0.dev0 still has the
-> problem):
+> It is fixed in [**3.0.0.dev1**](https://pypi.org/project/flamapy/3.0.0.dev1/). If you analyze
+> typed models with Z3, move to that version (3.0.0.dev0 still has the problem):
 > ```
 > pip install "flamapy>=3.0.0.dev1"
 > ```
