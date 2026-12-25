@@ -253,27 +253,32 @@ print(operation.get_result())
 
 ## BDD for colosal feature models
 
+{: .warning }
+> This plugin is archived and is no longer maintained. Use [flamapy-bdd](bdd_plugin) instead: it comes with flamapy
+> and has the same operations (sampling, feature inclusion probability and product distribution). For very large models, install it
+> with `pip install "flamapy-bdd[fast]"`, which builds the BDD with the native library flamapy-cudd.
+
 The BDD model plugin provides the metaclases required to work with 
 colosal feature models and transform them to BDD.
 
 However, this implementation relies on the optimizations performed in the paper by Ruben Heradio, David Fernández-Amorós, José A. Galindo, David Benavides, and Don S. Batory: "Uniform and scalable sampling of highly configurable systems" (*Empirical Software Engineering*, 27(2): 44, 2022), which enables better scalability of the analysis.
 
 {: .highlight }
-> Official repository
+> Archived repository
 >
 > ```
-> https://www.github.com/flamapy/bdd_metamodel
+> https://github.com/flamapy/bdd_metamodel_colosal
 > ```
 
 ### Operations
-Currently, this plugin enables the following operations. 
+This plugin has the following operations.
 
 * Sampling
 * Feature Inclusion Probability
 * Product distribution
 
 ### Transformations supported
-Currently this plugins enables a set of transformations for CNF and feature models. 
+This plugin has a set of transformations for CNF and feature models.
 
 ## SMT Metamodel plugin of flamapy framework
 
